@@ -3,119 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tool Ply - Tricks For Every Season</title>
+<title>Tool Ply - Your Tools</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-  body{min-height:100vh;color:white;text-align:center;padding:20px;transition:0.5s;overflow-x:hidden}
-  #seasonBanner{font-size:48px;margin:10px 0}
-  h1{font-size:32px;text-shadow:0 2px 10px rgba(0,0,0,.3)}
-  #seasonText{font-size:18px;margin:8px 0 5px;opacity:.95}
-  #locationText{font-size:13px;opacity:.8;margin-bottom:20px}
-  .grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:500px;margin:0 auto}
-  .card{background:rgba(255,255,255,.22);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:22px;cursor:pointer}
-  .card h2{font-size:22px;margin-bottom:6px}
-  .card p{font-size:14px;opacity:.9}
-  #result{margin:20px auto;max-width:500px;background:white;color:#222;border-radius:16px;padding:18px;display:none;font-size:16px;line-height:1.5}
-  .footer{margin-top:25px;font-size:12px;opacity:.7}
-  .snow{position:fixed;top:-10px;pointer-events:none;animation:fall linear infinite}
-  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{min-height:100vh;color:white;text-align:center;padding:20px}
+#seasonBanner{font-size:48px;margin:10px 0;position:relative;z-index:2}
+h1{font-size:32px;position:relative;z-index:2}
+#seasonText{font-size:17px;margin:8px 0 4px;position:relative;z-index:2}
+#locationText{font-size:12px;opacity:.85;margin-bottom:20px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:520px;margin:0 auto;position:relative;z-index:2}
+.card{background:rgba(255,255,255,.22);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:22px;text-align:left}
+.card h2{font-size:22px;margin-bottom:10px;text-align:center}
+input,select{width:100%;padding:12px;border-radius:12px;border:none;margin:8px 0;font-size:15px}
+button{width:100%;padding:12px;border:none;border-radius:12px;background:#fff;color:#222;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
+button:active{transform:scale(.98)}
+.out{background:rgba(0,0,0,.35);padding:12px;border-radius:12px;word-break:break-all;font-size:16px;margin-top:10px;text-align:center}
+#qrImg{width:180px;height:180px;background:white;border-radius:12px;display:block;margin:12px auto;padding:8px}
+#timer{font-size:52px;font-weight:bold;text-align:center;margin:10px 0}
+.timer-btns{display:flex;gap:8px}
+.snow{position:fixed;top:-10px;pointer-events:none;animation:fall linear infinite;z-index:0;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.footer{margin-top:20px;font-size:12px;opacity:.7;position:relative;z-index:2}
 </style>
 </head>
 <body id="body">
-
 <div id="seasonBanner">🌍</div>
 <h1>✨ Tool Ply ✨</h1>
-<p id="seasonText">Loading your season...</p>
+<p id="seasonText">Loading...</p>
 <p id="locationText"></p>
-
 <div class="grid">
-  <div class="card" onclick="showTrick(1)"><h2>🎩 Trick 1 - Mind Reading</h2><p>Tap to reveal - works in every season!</p></div>
-  <div class="card" onclick="showTrick(2)"><h2>🪄 Trick 2 - Magic Number</h2><p>Think of a number, I will guess it!</p></div>
-  <div class="card" onclick="showTrick(3)"><h2>🔮 Trick 3 - Future Predictor</h2><p>What will happen to you this season?</p></div>
+
+<!-- 1 PASSWORD -->
+<div class="card"><h2>🔐 Password Generator</h2>
+<label>Length: <span id="lenVal">16</span></label>
+<input type="range" id="plen" min="6" max="32" value="16" oninput="document.getElementById('lenVal').innerText=this.value">
+<label><input type="checkbox" id="sym" checked style="width:auto"> Include Symbols</label>
+<button onclick="genPass()">Generate Password</button>
+<div id="passOut" class="out">Your password will appear here</div>
+<button onclick="copyPass()">Copy Password</button></div>
+
+<!-- 2 QR -->
+<div class="card"><h2>📷 QR Code Generator</h2>
+<input type="text" id="qrText" placeholder="Enter text or link...">
+<button onclick="genQR()">Generate QR Code</button>
+<img id="qrImg" style="display:none">
+<p style="text-align:center;font-size:13px" id="qrHint"></p></div>
+
+<!-- 3 POMODORO -->
+<div class="card"><h2>🍅 Pomodoro Timer</h2>
+<div id="timer">25:00</div>
+<p style="text-align:center;font-size:13px" id="pomoStatus">Ready to focus? 25 min focus</p>
+<div class="timer-btns"><button onclick="startPomo()">Start</button><button onclick="pausePomo()">Pause</button><button onclick="resetPomo()">Reset</button></div>
+<div class="timer-btns"><button onclick="setPomo(25,'Focus')">25 Focus</button><button onclick="setPomo(5,'Short Break')">5 Break</button><button onclick="setPomo(15,'Long Break')">15 Break</button></div></div>
+
+<!-- 4 UNIT CONVERTER -->
+<div class="card"><h2>📏 Unit Converter</h2>
+<select id="unitType" onchange="updateUnits()">
+<option value="length">Length</option>
+<option value="weight">Weight</option>
+<option value="temp">Temperature</option>
+</select>
+<input type="number" id="unitVal" placeholder="Enter value e.g. 100" value="100">
+<div style="display:flex;gap:8px"><select id="fromUnit"></select><select id="toUnit"></select></div>
+<button onclick="convertUnit()">Convert</button>
+<div id="unitOut" class="out">Result will appear here</div></div>
+
+<!-- 5 USERNAME -->
+<div class="card"><h2>😎 Username Generator</h2>
+<input type="text" id="nameInput" placeholder="Enter your name / word e.g. Ebin">
+<select id="styleSel"><option value="cool">Cool Style</option><option value="gamer">Gamer Style</option><option value="cute">Cute Style</option><option value="pro">Pro Style</option></select>
+<button onclick="genUser()">Generate Username</button>
+<div id="userOut" class="out">Your username will appear here</div>
+<button onclick="copyUser()">Copy Username</button></div>
+
 </div>
-
-<div id="result"></div>
-<p class="footer">Auto Season Mode • Changes worldwide by Date & Country • Made by Ebin</p>
-
+<p class="footer">Auto Season • Changes worldwide by Date & Country • Made by Ebin</p>
 <script>
-// ---------- AUTO SEASON + FESTIVAL ENGINE ----------
-const now = new Date();
-const month = now.getMonth() + 1; // 1-12
-const day = now.getDate();
+// SEASON
+const now=new Date(); const month=now.getMonth()+1; const day=now.getDate();
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+const southern=["Australia","New_Zealand","Argentina","Chile","Brazil","South_Africa","Peru","Uruguay","Fiji","Sydney","Melbourne","Auckland","Sao_Paulo","Santiago","Buenos_Aires","Cape_Town"];
+const isSouthern=southern.some(z=>tz.includes(z));
+const hemi=isSouthern?"Southern":"Northern";
+function getSeason(m){ if(!isSouthern){ if([12,1,2].includes(m)) return "Winter"; if([3,4,5].includes(m)) return "Spring"; if([6,7,8].includes(m)) return "Summer"; return "Autumn"; } else { if([12,1,2].includes(m)) return "Summer"; if([3,4,5].includes(m)) return "Autumn"; if([6,7,8].includes(m)) return "Winter"; return "Spring"; } }
+const season=getSeason(month);
+let festival=null;
+if(month==12) festival={name:"Christmas 🎄",emoji:"🎄🎅❄️",bg:"linear-gradient(135deg,#0b3d2e,#c62828)",msg:"Merry Christmas! Santa season is ON!"};
+else if(month==1&&day==1) festival={name:"New Year 🎆",emoji:"🎆🥂✨",bg:"linear-gradient(135deg,#0f2027,#2c5364)",msg:"Happy New Year!"};
+else if(month==2&&day>=12&&day<=15) festival={name:"Valentine's Day 💖",emoji:"💖🌹💘",bg:"linear-gradient(135deg,#ff416c,#ff4b2b)",msg:"Love is in the air!"};
+else if(month==10&&day>=28) festival={name:"Halloween 🎃",emoji:"🎃👻🦇",bg:"linear-gradient(135deg,#1a1a1a,#ff6d00)",msg:"Trick or Treat!"};
+else if(month==3&&day>=3&&day<=18) festival={name:"Holi 🌈 - India",emoji:"🌈🎨💜",bg:"linear-gradient(135deg,#ff00cc,#333399)",msg:"Happy Holi!"};
+else if(month==10&&day>=18&&day<=22) festival={name:"Diwali 🪔 - India",emoji:"🪔✨🎇",bg:"linear-gradient(135deg,#3a1c00,#ff8f00)",msg:"Happy Diwali!"};
+else if(month==8&&day>=20&&day<=31) festival={name:"Onam 🌸 - Kerala",emoji:"🌸🌼🥥",bg:"linear-gradient(135deg,#00695c,#ffca28)",msg:"Happy Onam!"};
+else if(month==11&&day>=22&&day<=28) festival={name:"Thanksgiving 🦃 - USA",emoji:"🦃🍁🥧",bg:"linear-gradient(135deg,#bf360c,#ff9800)",msg:"Happy Thanksgiving!"};
+const themes={"Winter":{emoji:"❄️☃️🧣",bg:"linear-gradient(135deg,#0f2027,#203a43,#2c5364)",msg:"Cozy Winter"},"Summer":{emoji:"☀️🏖️🍉",bg:"linear-gradient(135deg,#ff9966,#ff5e62)",msg:"Hot Summer Vibes"},"Spring":{emoji:"🌸🌷🦋",bg:"linear-gradient(135deg,#ff9a9e,#fecfef)",msg:"Spring Bloom"},"Autumn":{emoji:"🍂🍁🎃",bg:"linear-gradient(135deg,#8d6e63,#ff7043)",msg:"Golden Autumn"}};
+let active=festival||{name:season+" "+themes[season].emoji,emoji:themes[season].emoji,bg:themes[season].bg,msg:themes[season].msg};
+document.getElementById("body").style.background=active.bg;
+document.getElementById("seasonBanner").innerText=active.emoji;
+document.getElementById("seasonText").innerText=active.name+" • "+active.msg;
+document.getElementById("locationText").innerText="Your Hemisphere: "+hemi+" • Timezone: "+tz+" • Date: "+now.toDateString();
+if(active.name.includes("Christmas")||season=="Winter"){for(let i=0;i<20;i++){let s=document.createElement("div");s.className="snow";s.innerText="❄️";s.style.left=Math.random()*100+"vw";s.style.fontSize=(12+Math.random()*14)+"px";s.style.animationDuration=(5+Math.random()*5)+"s";document.body.appendChild(s);}}
+else if(season=="Autumn"){for(let i=0;i<15;i++){let s=document.createElement("div");s.className="snow";s.innerText="🍂";s.style.left=Math.random()*100+"vw";s.style.fontSize="18px";s.style.animationDuration=(5+Math.random()*4)+"s";document.body.appendChild(s);}}
+else if(season=="Spring"){for(let i=0;i<15;i++){let s=document.createElement("div");s.className="snow";s.innerText="🌸";s.style.left=Math.random()*100+"vw";s.style.fontSize="16px";s.style.animationDuration=(5+Math.random()*4)+"s";document.body.appendChild(s);}}
 
-// Detect Hemisphere by Timezone
-const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-const southernZones = ["Australia","New_Zealand","Argentina","Chile","Brazil","South_Africa","Peru","Uruguay","Paraguay","Bolivia","Fiji","Sydney","Melbourne","Auckland","Sao_Paulo","Santiago","Buenos_Aires","Cape_Town","Johannesburg"];
-const isSouthern = southernZones.some(z => tz.includes(z));
-const hemi = isSouthern ? "Southern" : "Northern";
-
-function getSeason(m){
-  if(!isSouthern){
-    if([12,1,2].includes(m)) return "Winter";
-    if([3,4,5].includes(m)) return "Spring";
-    if([6,7,8].includes(m)) return "Summer";
-    return "Autumn";
-  } else {
-    if([12,1,2].includes(m)) return "Summer";
-    if([3,4,5].includes(m)) return "Autumn";
-    if([6,7,8].includes(m)) return "Winter";
-    return "Spring";
-  }
-}
-const season = getSeason(month);
-
-// Festival Check - Worldwide by Date
-let festival = null;
-if(month==12 && day>=20 || month==12 && day<=31) festival={name:"Christmas 🎄",emoji:"🎄🎅❄️",bg:"linear-gradient(135deg,#0b3d2e,#c62828)",msg:"Merry Christmas! Santa season is ON worldwide!"};
-else if(month==1 && day==1) festival={name:"New Year 🎆",emoji:"🎆🥂✨",bg:"linear-gradient(135deg,#0f2027,#2c5364)",msg:"Happy New Year! New beginnings for everyone!"};
-else if(month==2 && day>=12 && day<=15) festival={name:"Valentine's Day 💖",emoji:"💖🌹💘",bg:"linear-gradient(135deg,#ff416c,#ff4b2b)",msg:"Love is in the air worldwide!"};
-else if(month==10 && day>=28) festival={name:"Halloween 🎃",emoji:"🎃👻🦇",bg:"linear-gradient(135deg,#1a1a1a,#ff6d00)",msg:"Trick or Treat! Spooky season!"};
-else if(month==3 && (day>=3 && day<=18)) festival={name:"Holi 🌈 - India",emoji:"🌈🎨💜",bg:"linear-gradient(135deg,#ff00cc,#333399)",msg:"Happy Holi! Festival of Colours!"};
-else if(month==10 && day>=18 && day<=22) festival={name:"Diwali 🪔 - India",emoji:"🪔✨🎇",bg:"linear-gradient(135deg,#3a1c00,#ff8f00)",msg:"Happy Diwali! Festival of Lights!"};
-else if(month==8 && day>=20 && day<=31) festival={name:"Onam 🌸 - Kerala",emoji:"🌸🌼🥥",bg:"linear-gradient(135deg,#00695c,#ffca28)",msg:"Happy Onam! From Kerala to the World!"};
-else if(month==1 && day>=20 && day<=31 || month==2 && day<=10) festival={name:"Chinese New Year 🐉",emoji:"🐉🧧🏮",bg:"linear-gradient(135deg,#b71c1c,#ffca28)",msg:"Gong Xi Fa Cai! Happy Lunar New Year!"};
-else if(month==11 && day>=22 && day<=28) festival={name:"Thanksgiving 🦃 - USA",emoji:"🦃🍁🥧",bg:"linear-gradient(135deg,#bf360c,#ff9800)",msg:"Happy Thanksgiving! Grateful season!"};
-else if(month==10 && day>=10 && day<=14) festival={name:"Thanksgiving 🍁 - Canada",emoji:"🍁🦃",bg:"linear-gradient(135deg,#7b1fa2,#ff9800)",msg:"Happy Canadian Thanksgiving!"};
-else if(month==3 && day>=17 && day<=19) festival={name:"St. Patrick's Day 🍀",emoji:"🍀🌈🍻",bg:"linear-gradient(135deg,#1b5e20,#4caf50)",msg:"Happy St. Patrick's Day - Ireland!"};
-else if(month==4 && (day>=15 && day<=22)) festival={name:"Easter 🐣",emoji:"🐣🌷🥚",bg:"linear-gradient(135deg,#7b1fa2,#ff80bf)",msg:"Happy Easter! Spring is here!"};
-else if(month==6 && day>=15 && day<=30) festival={name:"Eid al-Adha 🌙",emoji:"🌙🕌✨",bg:"linear-gradient(135deg,#004d40,#009688)",msg:"Eid Mubarak to all!"};
-else if(month==4 && day>=9 && day<=12) festival={name:"Eid al-Fitr 🌙",emoji:"🌙🕌",bg:"linear-gradient(135deg,#1a237e,#3949ab)",msg:"Eid Mubarak!"};
-
-// Season Themes if no festival
-const themes = {
-  "Winter":{emoji:"❄️☃️🧣",bg:"linear-gradient(135deg,#0f2027,#203a43,#2c5364)",msg:"Cozy Winter Season"},
-  "Summer":{emoji:"☀️🏖️🍉",bg:"linear-gradient(135deg,#ff9966,#ff5e62)",msg:"Hot Summer Vibes"},
-  "Spring":{emoji:"🌸🌷🦋",bg:"linear-gradient(135deg,#ff9a9e,#fecfef)",msg:"Beautiful Spring Bloom"},
-  "Autumn":{emoji:"🍂🍁🎃",bg:"linear-gradient(135deg,#8d6e63,#ff7043)",msg:"Golden Autumn Leaves"},
-  "Monsoon":{emoji:"🌧️☔🌈",bg:"linear-gradient(135deg,#1e3c72,#2a5298)",msg:"Monsoon Rain Season"}
-};
-let monsoon = (month>=6 && month<=9 && !isSouthern && tz.includes("Asia")) ? true : false;
-
-let active = festival || {name: monsoon?"Monsoon 🌧️":season+" "+themes[season].emoji, emoji: monsoon?"🌧️":themes[season].emoji, bg: monsoon?themes["Monsoon"].bg:themes[season].bg, msg: monsoon?themes["Monsoon"].msg:themes[season].msg};
-
-document.getElementById("body").style.background = active.bg;
-document.getElementById("seasonBanner").innerText = active.emoji;
-document.getElementById("seasonText").innerText = active.name + " • " + active.msg;
-document.getElementById("locationText").innerText = "Your Hemisphere: " + hemi + " • Timezone: " + tz + " • Date: " + now.toDateString();
-
-// Snow / Leaves / Petals effect
-if(active.name.includes("Christmas") || season=="Winter"){
-  for(let i=0;i<25;i++){let s=document.createElement("div");s.className="snow";s.innerText="❄️";s.style.left=Math.random()*100+"vw";s.style.fontSize=(12+Math.random()*18)+"px";s.style.animationDuration=(4+Math.random()*5)+"s";s.style.animationDelay=Math.random()*3+"s";document.body.appendChild(s);}
-} else if(season=="Autumn"){
-  for(let i=0;i<18;i++){let s=document.createElement("div");s.className="snow";s.innerText="🍂";s.style.left=Math.random()*100+"vw";s.style.fontSize="20px";s.style.animationDuration=(5+Math.random()*4)+"s";document.body.appendChild(s);}
-} else if(season=="Spring"){
-  for(let i=0;i<18;i++){let s=document.createElement("div");s.className="snow";s.innerText="🌸";s.style.left=Math.random()*100+"vw";s.style.fontSize="18px";s.style.animationDuration=(5+Math.random()*4)+"s";document.body.appendChild(s);}
-}
-
-// Tricks
-function showTrick(n){
-  const r=document.getElementById("result");
-  r.style.display="block";
-  if(n==1) r.innerHTML="<b>🎩 Mind Reading!</b><br>Think of your favourite festival - "+active.name+" - I knew it! Because this site reads your season!";
-  if(n==2) r.innerHTML="<b>🪄 Magic Number!</b><br>Think of any number... Add "+month+" (this month)... I guessed it - Your lucky number today is <b>"+(month*day%10+1)+"</b> for "+active.name;
-  if(n==3) r.innerHTML="<b>🔮 Future Predictor!</b><br>This "+season+" season, something amazing will happen to you around "+active.name+"! Stay ready!";
-  r.scrollIntoView({behavior:"smooth"});
-}
+// PASSWORD
+function genPass(){let len=document.getElementById("plen").value; let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"; if(document.getElementById("sym").checked) chars+="!@#$%^&*()_+"; let p=""; for(let i=0;i<len;i++) p+=chars.charAt(Math.floor(Math.random()*chars.length)); document.getElementById("passOut").innerText=p;}
+function copyPass(){navigator.clipboard.writeText(document.getElementById("passOut").innerText); alert("Password Copied!");}
+// QR
+function genQR(){let v=document.getElementById("qrText").value; if(!v){alert("Type something first!");return;} let img=document.getElementById("qrImg"); img.src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(v); img.style.display="block"; document.getElementById("qrHint").innerText="Scan this QR for: "+v;}
+// POMODORO
+let total=25*60, left=total, timerInt=null;
+function updateTimer(){let m=Math.floor(left/60), s=left%60; document.getElementById("timer").innerText=String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');}
+function startPomo(){if(timerInt) return; document.getElementById("pomoStatus").innerText="Focusing..."; timerInt=setInterval(()=>{left--; updateTimer(); if(left<=0){clearInterval(timerInt); timerInt=null; alert("Time's up! Take a break!");}},1000);}
+function pausePomo(){clearInterval(timerInt); timerInt=null; document.getElementById("pomoStatus").innerText="Paused.";}
+function resetPomo(){pausePomo(); left=total; updateTimer();}
+function setPomo(min,label){pausePomo(); total=min*60; left=total; updateTimer(); document.getElementById("pomoStatus").innerText=label+" - "+min+" min";}
+// UNIT CONVERTER
+const units={length:["Meters","Kilometers","Centimeters","Miles","Feet","Inches"],weight:["Kilograms","Grams","Pounds","Ounces"],temp:["Celsius","Fahrenheit","Kelvin"]};
+function updateUnits(){let t=document.getElementById("unitType").value; let f=document.getElementById("fromUnit"), to=document.getElementById("toUnit"); f.innerHTML=""; to.innerHTML=""; units[t].forEach(u=>{f.innerHTML+="<option>"+u+"</option>"; to.innerHTML+="<option>"+u+"</option>";}); to.selectedIndex=1;}
+updateUnits();
+function convertUnit(){let t=document.getElementById("unitType").value, v=parseFloat(document.getElementById("unitVal").value), f=document.getElementById("fromUnit").value, to=document.getElementById("toUnit").value, r=0;
+if(t=="length"){let m={Meters:1,Kilometers:1000,Centimeters:0.01,Miles:1609.34,Feet:0.3048,Inches:0.0254}; r=v*m[f]/m[to];}
+if(t=="weight"){let m={Kilograms:1,Grams:0.001,Pounds:0.453592,Ounces:0.0283495}; r=v*m[f]/m[to];}
+if(t=="temp"){let c=v; if(f=="Fahrenheit") c=(v-32)*5/9; if(f=="Kelvin") c=v-273.15; if(to=="Fahrenheit") r=c*9/5+32; else if(to=="Kelvin") r=c+273.15; else r=c;}
+document.getElementById("unitOut").innerText=v+" "+f+" = "+r.toFixed(2)+" "+to;}
+// USERNAME
+function genUser(){let name=document.getElementById("nameInput").value.trim().toLowerCase().replace(/ /g,"_")||"user"; let style=document.getElementById("styleSel").value; let num=Math.floor(Math.random()*99)+1; let out="";
+if(style=="cool") out=["x_"+name,"its_"+name,"real_"+name+num,"_"+name+"_official"][Math.floor(Math.random()*4)];
+if(style=="gamer") out=[name+"_yt",name+"_gaming",name+"_pro"+num,"x"+name+"x"][Math.floor(Math.random()*4)];
+if(style=="cute") out=[name+"_cutie","lil_"+name,"_"+name+"_babe",name+"_xoxo"][Math.floor(Math.random()*4)];
+if(style=="pro") out=[name+".official",name+"_hq",name+"_works",name+"_editz"][Math.floor(Math.random()*4)];
+document.getElementById("userOut").innerText=out;}
+function copyUser(){navigator.clipboard.writeText(document.getElementById("userOut").innerText); alert("Username Copied!");}
 </script>
 </body>
-</html>
+                                          </html>
