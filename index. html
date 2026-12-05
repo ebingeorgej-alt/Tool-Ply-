@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ToolPly - Free Tools For Everyone</title><meta name="description" content="ToolPly - Free Password Generator, QR Generator, Pomodoro Timer, Unit Converter, Username Generator. No Login."><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:white}
+header{background:#1e293b;padding:20px;text-align:center;position:sticky;top:0}header h1{margin:0;color:#ffde59;font-size:32px}header p{color:#cbd5e1;margin:5px}
+.nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}.nav a{color:white;text-decoration:none;background:#334155;padding:8px 14px;border-radius:20px;font-size:14px}
+.wrap{max-width:700px;margin:auto;padding:15px}.card{background:white;color:#111;border-radius:16px;padding:18px;margin:15px 0}.card h2{margin-top:0}input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:16px}button{background:#2563eb;color:white;border:none;font-weight:bold;cursor:pointer}.out{background:#f1f5f9;padding:12px;border-radius:10px;word-break:break-all;font-weight:bold;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.small{font-size:13px;color:#475569}.page{background:#1e293b;padding:20px;border-radius:16px;margin:15px 0}footer{text-align:center;padding:20px;color:#94a3b8}footer a{color:#ffde59;text-decoration:none;margin:0 8px}
+</style></head><body>
+
+<header><h1>⚡ ToolPly</h1><p>Free Tools For Everyone - No Login, No Sign Up</p>
+<div class="nav"><a href="#tools">Tools</a><a href="#about">About</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></div></header>
+
+<div class="wrap" id="tools">
+
+<!-- PASSWORD -->
+<div class="card"><h2>🔐 Password Generator</h2>
+<input id="plen" type="number" value="16"><button onclick="genPass()">Generate Password</button><div class="out" id="passOut">Click Generate</div><button onclick="navigator.clipboard.writeText(document.getElementById('passOut').innerText);alert('Copied!')">Copy Password</button></div>
+
+<!-- QR -->
+<div class="card"><h2>📷 QR Code Generator</h2>
+<input id="qrtext" placeholder="Enter link or text"><button onclick="genQR()">Generate QR</button><div style="text-align:center"><img id="qrimg" style="max-width:200px;margin-top:10px"></div></div>
+
+<!-- TIMER -->
+<div class="card"><h2>⏰ Pomodoro Timer - 25 Min</h2><div class="out" id="timer" style="font-size:32px">25:00</div><div class="grid"><button onclick="startTimer()">Start</button><button onclick="clearInterval(t);document.getElementById('timer').innerText='25:00'" style="background:#ef4444">Reset</button></div></div>
+
+<!-- CONVERTER -->
+<div class="card"><h2>🔄 Unit Converter - KM to Miles</h2>
+<input id="km" type="number" placeholder="Enter KM"><button onclick="document.getElementById('miles').innerText=(document.getElementById('km').value*0.621371).toFixed(2)+' Miles'">Convert</button><div class="out" id="miles">Result here</div></div>
+
+<!-- USERNAME -->
+<div class="card"><h2>✨ Username Generator</h2>
+<input id="uname" placeholder="Enter your name"><button onclick="genUser()">Generate Username</button><div class="out" id="userOut">Result here</div></div>
+
+<!-- ABOUT -->
+<div class="page" id="about"><h2>About ToolPly</h2><p>ToolPly is a free website made for everyone in the world. Our mission is simple: Give fast, free, no-login tools that anyone can use on phone or computer.</p><p>Our tools: Password Generator, QR Code Generator, Pomodoro Timer, Unit Converter, Username Generator.</p><p>We are a small team from India, building tools for the world. ToolPly is 100% free forever.</p></div>
+
+<!-- PRIVACY -->
+<div class="page" id="privacy"><h2>Privacy Policy - ToolPly</h2><p>Last updated: December 2026</p><p>At ToolPly, we respect your privacy. All our tools run directly in your browser.</p><p><b>We do NOT collect</b> your passwords, QR text, or personal data. Nothing you type is saved on our server.</p><p><b>Cookies:</b> We may use Google AdSense cookies to show ads. Google may use cookies to show personalized ads. You can turn off cookies in your browser settings.</p><p><b>Contact:</b> If you have questions, email us at toolply@gmail.com</p></div>
+
+<!-- CONTACT -->
+<div class="page" id="contact"><h2>Contact Us</h2><p>Have a question, suggestion or want a new tool?</p><p><b>Email:</b> tool
