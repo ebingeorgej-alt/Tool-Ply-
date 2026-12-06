@@ -27,7 +27,11 @@ a{color:#2563eb}
 </div>
 
 <h2>📝 Send Us a Message</h2>
-<form action="mailto:toolply1@gmail.com" method="post" enctype="text/plain">
+<form action="https://formsubmit.co/toolply1@gmail.com" method="POST">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_subject" value="New Message from ToolPly Contact Form">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="https://ebin-toolply.github.io/ToolPly/thank-you.html">
 <input type="text" name="Name" placeholder="Your Name" required>
 <input type="email" name="Email" placeholder="Your Email" required>
 <input type="text" name="Subject" placeholder="Subject - e.g. New Tool Request">
