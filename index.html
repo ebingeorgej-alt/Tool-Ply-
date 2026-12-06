@@ -217,34 +217,10 @@ body.light h1, body.light h2, body.light p{color:black !important}
 </style>
     <!-- LOVE -->
 <div id="love" style="display:none;" class="card">
-<h2>❤️ Love Calculator</h2>
-<input id="name1" placeholder="Your Name">
-<input id="name2" placeholder="Partner Name">
-<button onclick="calcLove()">Check Love %</button>
-<h3 id="loveResult"></h3>
-</div>
-
 <!-- CURRENCY -->
 <div id="currency" style="display:none;" class="card">
-<h2>💵 Currency Converter</h2>
-<input id="amt" type="number" value="100" placeholder="Amount">
-<select id="fromCur"><option value="USD">USD</option><option value="INR">INR</option><option value="EUR">EUR</option></select>
-<select id="toCur"><option value="INR">INR</option><option value="USD">USD</option><option value="EUR">EUR</option></select>
-<button onclick="convertCur()">Convert</button>
-<h3 id="curResult"></h3>
-</div>
-
 <!-- CALORIE -->
 <div id="calorie" style="display:none;" class="card">
-<h2>🍎 Calorie Calculator</h2>
-<input id="cAge" type="number" placeholder="Age">
-<input id="cWeight" type="number" placeholder="Weight kg">
-<input id="cHeight" type="number" placeholder="Height cm">
-<select id="cGender"><option value="male">Male</option><option value="female">Female</option></select>
-<button onclick="calcCal()">Calculate</button>
-<h3 id="calResult"></h3>
-</div>
-
 <script>
 function showTool(id){
 document.getElementById('love').style.display='none';
