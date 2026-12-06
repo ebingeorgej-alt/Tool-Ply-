@@ -48,7 +48,25 @@ function searchTools() {
 }
 </script>
 <div class="grid">
+<div class="card">
+<h2>📊 Percentage Calculator</h2>
+<label>Percentage %</label>
+<input type="number" id="percP" placeholder="e.g. 20">
+<label>Number</label>
+<input type="number" id="percN" placeholder="e.g. 500">
+<button onclick="calcPerc()">Calculate</button>
+<div id="percOut" class="out">Result will appear here</div>
+</div>
 
+<script>
+function calcPerc(){
+let p = document.getElementById("percP").value;
+let n = document.getElementById("percN").value;
+if(p=="" || n==""){document.getElementById("percOut").innerHTML="Please enter both values";return;}
+let ans = (p/100)*n;
+document.getElementById("percOut").innerHTML = p + "% of " + n + " = " + ans;
+}
+</script>
 <!-- 1 PASSWORD -->
 <div class="card"><h2>🔐 Password Generator</h2>
 <label>Length: <span id="lenVal">16</span></label>
