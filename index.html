@@ -184,5 +184,24 @@ function copyUser(){navigator.clipboard.writeText(document.getElementById("userO
 <a href="contact.html">Contact Us</a> |
 <a href="privacy.html">Privacy Policy</a> |
 <a href="blog.html">Blog</a>
+    <script>
+function toggleLight(){
+document.body.classList.toggle("light");
+if(document.body.classList.contains("light")){
+localStorage.setItem("toolply-light","on");
+}else{
+localStorage.setItem("toolply-light","off");
+}
+}
+if(localStorage.getItem("toolply-light")=="on"){
+document.body.classList.add("light");
+}
+</script>
+<style>
+body.light{background:white !important;color:black !important}
+body.light .card{background:#f1f5f9 !important;color:black !important}
+body.light input, body.light textarea{background:white !important;color:black !important}
+body.light h1, body.light h2, body.light p{color:black !important}
+</style>
 </body>
                                           </html>
