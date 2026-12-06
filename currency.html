@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><title>Currency Converter - ToolPly</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="text-align:center;font-family:sans-serif;padding:20px">
+<a href="index.html">← Back to ToolPly</a>
+<h1>💵 Currency Converter</h1>
+<input id="amt" type="number" value="100" style="padding:10px;font-size:18px;width:150px">
+<select id="from" style="padding:10px;font-size:18px"><option>USD</option><option>INR</option><option>EUR</option></select>
+<span> to </span>
+<select id="to" style="padding:10px;font-size:18px"><option>INR</option><option>USD</option><option>EUR</option></select><br><br>
+<button onclick="convert()" style="padding:12px 25px;font-size:18px">Convert</button>
+<h2 id="result"></h2>
+<script>
+async function convert(){
+let a=document.getElementById('amt').value;
+let f=document.getElementById('from').value;
+let t=document.getElementById('to').value;
+let res=await fetch(`https://api.exchangerate-api.com/v4/latest/${f}`);
+let data=await res.json();
+let rate=data.rates[t];
+document.getElementById('result').innerText = a+" "+f+" = "+(a*rate).toFixed(2)+" "+t;
+} convert();
+</script></body></html>
