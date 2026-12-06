@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Percentage Calculator - ToolPly</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:Arial;max-width:500px;margin:auto;padding:20px;text-align:center}input{width:100%;padding:12px;margin:8px 0;font-size:18px;border-radius:8px;border:1px solid #ddd}button{padding:12px 25px;font-size:18px;background:#2563eb;color:white;border:none;border-radius:8px;cursor:pointer}#result{font-size:22px;font-weight:bold;margin-top:20px}</style>
+</head>
+<body>
+<a href="index.html">← Back to Home</a>
+<h1>Percentage Calculator</h1>
+<p>Find X% of Y easily</p>
+<input type="number" id="p" placeholder="Enter Percentage e.g. 20">
+<input type="number" id="n" placeholder="Enter Number e.g. 500">
+<button onclick="calc()">Calculate</button>
+<div id="result"></div>
+<script>
+function calc(){
+let p = document.getElementById("p").value;
+let n = document.getElementById("n").value;
+if(p=="" || n==""){document.getElementById("result").innerHTML="Please enter both values";return;}
+let ans = (p/100)*n;
+document.getElementById("result").innerHTML = p + "% of " + n + " = " + ans;
+}
+</script>
+</body>
+</html>
