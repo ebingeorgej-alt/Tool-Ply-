@@ -85,6 +85,31 @@ let total = parseFloat(a)+gst;
 document.getElementById("gstOut").innerHTML="GST: ₹"+gst.toFixed(2)+"<br>Total: ₹"+total.toFixed(2);
 }
 </script>
+  <div class="card"><h2>💰 SIP Calculator</h2>
+<label>Monthly Investment (₹)</label>
+<input type="number" id="sipAmt" placeholder="e.g. 5000">
+<label>Expected Return (% per year)</label>
+<input type="number" id="sipRate" placeholder="e.g. 12" value="12">
+<label>Time Period (Years)</label>
+<input type="number" id="sipYears" placeholder="e.g. 10">
+<button onclick="calcSIP()">Calculate SIP</button>
+<div id="sipOut" class="out">Result will appear here</div>
+</div>
+
+<script>
+function calcSIP(){
+let p = parseFloat(document.getElementById("sipAmt").value);
+let annual = parseFloat(document.getElementById("sipRate").value);
+let years = parseFloat(document.getElementById("sipYears").value);
+if(!p || !annual || !years){document.getElementById("sipOut").innerHTML="Fill all 3 boxes bro!";return;}
+let i = annual/12/100;
+let n = years*12;
+let maturity = p * ((Math.pow(1+i,n)-1)/i) * (1+i);
+let invested = p*n;
+let gain = maturity-invested;
+document.getElementById("sipOut").innerHTML="Invested: ₹"+invested.toLocaleString('en-IN')+"<br>Wealth Gain: ₹"+gain.toFixed(0).toLocaleString('en-IN')+"<br><b>Total Value: ₹"+maturity.toFixed(0).toLocaleString('en-IN')+"</b>";
+}
+</script>
 <script>
 function calcPerc(){
 let p = document.getElementById("percP").value;
