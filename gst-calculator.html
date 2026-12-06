@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GST Calculator - ToolPly</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;text-align:center;padding:20px;background:#f0f8ff}
+.box{background:white;max-width:420px;margin:auto;padding:20px;border-radius:15px;box-shadow:0 0 10px #ccc}
+input,select{width:90%;padding:10px;margin:8px;border-radius:8px;border:1px solid #ccc}
+button{padding:12px 25px;background:#007bff;color:white;border:none;border-radius:10px;font-size:16px}
+#result{margin-top:15px;font-size:18px;font-weight:bold;text-align:left}
+a{color:#007bff}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🧾 GST Calculator</h1>
+<input id="amt" type="number" placeholder="Enter Amount (₹)">
+<select id="rate">
+<option value="5">GST 5%</option>
+<option value="12">GST 12%</option>
+<option value="18" selected>GST 18%</option>
+<option value="28">GST 28%</option>
+</select>
+<br>
+<button onclick="calc()">Calculate GST</button>
+<div id="result"></div>
+<p><a href="index.html">Back to Home</a></p>
+</div>
+<script>
+function calc(){
+let a=parseFloat(document.getElementById('amt').value);
+let r=parseFloat(document.getElementById('rate').value);
+if(!a){alert('Enter amount bro!');return;}
+let gst=a*r/100;
+let total=a+gst;
+document.getElementById('result').innerHTML='GST Amount: ₹'+gst.toFixed(2)+'<br>Total with GST: ₹'+total.toFixed(2)+'<br>Amount without GST: ₹'+a.toFixed(2);
+}
+</script>
+</body>
+</html>
