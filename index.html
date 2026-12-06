@@ -101,13 +101,28 @@ function calcSIP(){
 let p = parseFloat(document.getElementById("sipAmt").value);
 let annual = parseFloat(document.getElementById("sipRate").value);
 let years = parseFloat(document.getElementById("sipYears").value);
-if(!p || !annual || !years){document.getElementById("sipOut").innerHTML="Fill all 3 boxes bro!";return;}
+if(!p || !annual || !years){document.getElementById("sipOut").innerHTML="Fill all 3 boxes user!";return;}
 let i = annual/12/100;
 let n = years*12;
 let maturity = p * ((Math.pow(1+i,n)-1)/i) * (1+i);
 let invested = p*n;
 let gain = maturity-invested;
 document.getElementById("sipOut").innerHTML="Invested: ₹"+invested.toLocaleString('en-IN')+"<br>Wealth Gain: ₹"+gain.toFixed(0).toLocaleString('en-IN')+"<br><b>Total Value: ₹"+maturity.toFixed(0).toLocaleString('en-IN')+"</b>";
+}
+</script>
+  <div class="card"><h2>✍️ Character Counter</h2>
+<label>Type or Paste Text</label>
+<textarea id="charText" oninput="countChar()" rows="4" style="width:100%;padding:10px;margin:5px 0;border-radius:8px;" placeholder="Type here..."></textarea>
+<button onclick="countChar()">Count</button>
+<div id="charOut" class="out">Characters: 0 | Words: 0</div>
+</div>
+
+<script>
+function countChar(){
+let t = document.getElementById("charText").value;
+let chars = t.length;
+let words = t.trim()=="" ? 0 : t.trim().split(/\s+/).length;
+document.getElementById("charOut").innerHTML="Characters: "+chars+" | Words: "+words+"<br>Without Spaces: "+t.replace(/\s/g,'').length;
 }
 </script>
 <script>
