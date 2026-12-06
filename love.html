@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Love Calculator - ToolPly</title>
+<style>body{font-family:Arial;text-align:center;padding:20px;background:#ffe6ec} .box{background:white;max-width:400px;margin:auto;padding:20px;border-radius:15px} input{width:90%;padding:12px;margin:8px;border-radius:10px;border:1px solid #ccc} button{padding:12px 25px;border:none;border-radius:10px;background:#ff4d6d;color:white;font-weight:bold;cursor:pointer} a{color:#333}</style></head>
+<body><div class="box"><h1>❤️ Love Calculator</h1>
+<input id="name1" placeholder="Your Name"><br>
+<input id="name2" placeholder="Partner Name"><br>
+<button onclick="calcLove()">Check Love %</button>
+<h2 id="loveResult"></h2><br><a href="index.html">← Back to Home</a></div>
+<script>
+function calcLove(){let a=document.getElementById('name1').value;let b=document.getElementById('name2').value;if(!a||!b){alert('Enter both names');return;}let s=(a+b).toLowerCase();let t=0;for(let i=0;i<s.length;i++){t+=s.charCodeAt(i);}let p=(t%41)+60;document.getElementById('loveResult').innerText=a+' ❤️ '+b+' = '+p+'% Love!';}
+</script></body></html>
