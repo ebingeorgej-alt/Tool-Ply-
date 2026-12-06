@@ -221,5 +221,65 @@ body.light .card{background:#f1f5f9 !important;color:black !important}
 body.light input, body.light textarea{background:white !important;color:black !important}
 body.light h1, body.light h2, body.light p{color:black !important}
 </style>
+    <!-- LOVE -->
+<div id="love" style="display:none;" class="card">
+<h2>❤️ Love Calculator</h2>
+<input id="name1" placeholder="Your Name">
+<input id="name2" placeholder="Partner Name">
+<button onclick="calcLove()">Check Love %</button>
+<h3 id="loveResult"></h3>
+</div>
+
+<!-- CURRENCY -->
+<div id="currency" style="display:none;" class="card">
+<h2>💵 Currency Converter</h2>
+<input id="amt" type="number" value="100" placeholder="Amount">
+<select id="fromCur"><option value="USD">USD</option><option value="INR">INR</option><option value="EUR">EUR</option></select>
+<select id="toCur"><option value="INR">INR</option><option value="USD">USD</option><option value="EUR">EUR</option></select>
+<button onclick="convertCur()">Convert</button>
+<h3 id="curResult"></h3>
+</div>
+
+<!-- CALORIE -->
+<div id="calorie" style="display:none;" class="card">
+<h2>🍎 Calorie Calculator</h2>
+<input id="cAge" type="number" placeholder="Age">
+<input id="cWeight" type="number" placeholder="Weight kg">
+<input id="cHeight" type="number" placeholder="Height cm">
+<select id="cGender"><option value="male">Male</option><option value="female">Female</option></select>
+<button onclick="calcCal()">Calculate</button>
+<h3 id="calResult"></h3>
+</div>
+
+<script>
+function showTool(id){
+document.getElementById('love').style.display='none';
+document.getElementById('currency').style.display='none';
+document.getElementById('calorie').style.display='none';
+document.getElementById(id).style.display='block';
+window.scrollTo(0,document.getElementById(id).offsetTop-20);
+}
+function calcLove(){
+let a=document.getElementById('name1').value; let b=document.getElementById('name2').value;
+if(!a||!b){alert('Enter both names');return;}
+let s=a.toLowerCase()+b.toLowerCase(); let total=0;
+for(let i=0;i<s.length;i++){total+=s.charCodeAt(i);}
+let p=(total%41)+60;
+document.getElementById('loveResult').innerText=a+' ❤️ '+b+' = '+p+'% Love!';
+}
+function convertCur(){
+let amt=parseFloat(document.getElementById('amt').value)||0;
+let rates={USD:83,INR:1,EUR:90};
+let from=document.getElementById('fromCur').value; let to=document.getElementById('toCur').value;
+let inr=amt*rates[from]; let res=inr/rates[to];
+document.getElementById('curResult').innerText=amt+' '+from+' = '+res.toFixed(2)+' '+to;
+}
+function calcCal(){
+let age=+document.getElementById('cAge').value; let w=+document.getElementById('cWeight').value; let h=+document.getElementById('cHeight').value;
+let g=document.getElementById('cGender').value;
+let bmr = g=='male' ? (10*w+6.25*h-5*age+5) : (10*w+6.25*h-5*age-161);
+document.getElementById('calResult').innerText='Your BMR: '+Math.round(bmr)+' calories/day. To maintain: '+Math.round(bmr*1.4)+' cal/day';
+}
+  </script>
 </body>
                                           </html>
