@@ -61,7 +61,30 @@ function searchTools() {
 <button onclick="calcPerc()">Calculate</button>
 <div id="percOut" class="out">Result will appear here</div>
 </div>
+<div class="card"><h2>🧾 GST Calculator</h2>
+<label>Amount (₹)</label>
+<input type="number" id="gstAmt" placeholder="e.g. 1000">
+<label>GST Rate</label>
+<select id="gstRate" style="width:100%;padding:10px;margin:5px 0;border-radius:8px;">
+<option value="5">5%</option>
+<option value="12">12%</option>
+<option value="18" selected>18%</option>
+<option value="28">28%</option>
+</select>
+<button onclick="calcGST()">Calculate GST</button>
+<div id="gstOut" class="out">Result will appear here</div>
+</div>
 
+<script>
+function calcGST(){
+let a = document.getElementById("gstAmt").value;
+let r = document.getElementById("gstRate").value;
+if(a==""){document.getElementById("gstOut").innerHTML="Enter amount bro!";return;}
+let gst = (a*r/100);
+let total = parseFloat(a)+gst;
+document.getElementById("gstOut").innerHTML="GST: ₹"+gst.toFixed(2)+"<br>Total: ₹"+total.toFixed(2);
+}
+</script>
 <script>
 function calcPerc(){
 let p = document.getElementById("percP").value;
