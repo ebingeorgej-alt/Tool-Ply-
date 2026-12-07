@@ -31,7 +31,40 @@ button:active{transform:scale(.98)}
 .footer{margin-top:20px;font-size:12px;opacity:.7;position:relative;z-index:2}
 </style>
 </head>
-<body id="body">
+<body id="body"><div id="magic-hero" style="text-align:center; padding:40px 20px; background: linear-gradient(135deg, #7c3aed, #ec4899, #f59e0b); border-radius:20px; color:white;">
+  <h1 id="magic-title">✨ Welcome to Tool Ply ✨</h1>
+  <p id="magic-sub">Your tools, made magical just for you</p>
+  <div id="magic-input-box">
+    <input id="userName" placeholder="What's your name? ✨" style="padding:12px; border-radius:25px; border:none; text-align:center; width:220px;">
+    <br><br>
+    <button onclick="saveMagic()" style="padding:12px 25px; border-radius:25px; border:none; background:white; color:#7c3aed; font-weight:bold; cursor:pointer;">Enter My Magic World →</button>
+  </div>
+  <div id="magic-result" style="display:none; margin-top:15px;"></div>
+</div>
+
+<script>
+function saveMagic(){
+  let name = document.getElementById('userName').value.trim();
+  if(!name) return alert("Tell me your name first ✨");
+  localStorage.setItem('toolply_name', name);
+  showMagic(name);
+}
+function showMagic(name){
+  document.getElementById('magic-input-box').style.display='none';
+  document.getElementById('magic-title').innerText = `✨ ${name}'s Magic World ✨`;
+  // Lucky number from name
+  let lucky = 0;
+  for(let c of name) lucky += c.charCodeAt(0);
+  lucky = (lucky % 9) + 1;
+  let colors = ["Red ❤️","Purple 💜","Gold ✨","Blue 💙","Pink 🌸"];
+  let color = colors[lucky % colors.length];
+  document.getElementById('magic-sub').innerText = `Welcome back, ${name}!`;
+  document.getElementById('magic-result').style.display='block';
+  document.getElementById('magic-result').innerHTML = `Your Lucky Number: <b>${lucky}</b> | Your Lucky Color: <b>${color}</b> <br><br> <a href="#soulmate" style="color:white; text-decoration:underline;">Check Your Soulmate →</a>`;
+}
+let saved = localStorage.getItem('toolply_name');
+if(saved) showMagic(saved);
+</script>
   <button onclick="toggleLight()" style="width:auto !important;padding:10px 18px;border-radius:20px;cursor:pointer;border:none;background:white;color:black;font-weight:bold;margin:10px;">☀️ Light Mode</button>
 <div id="seasonBanner">🌍</div>
 <h1>✨ Tool Ply ✨</h1>
