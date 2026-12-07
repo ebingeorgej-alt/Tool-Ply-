@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soulmate Initial - Tool Ply</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff0f5;text-align:center;padding:20px;margin:0}
+.box{background:white;max-width:400px;margin:20px auto;padding:25px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.1)}
+h1{color:#ff2d55;font-size:24px}
+p{color:#555}
+select{width:100%;padding:12px;border-radius:10px;border:2px solid #ff2d55;font-size:16px;margin:15px 0}
+button{background:#ff2d55;color:white;border:none;padding:13px 25px;border-radius:30px;font-size:17px;font-weight:bold;cursor:pointer;width:100%}
+#result{margin-top:20px;font-size:22px;font-weight:bold;color:#ff2d55;display:none}
+#letter{font-size:70px;display:block;margin:10px 0}
+a{color:#ff2d55;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>💖 Soulmate Initial 💖</h1>
+<p>Select your Birth Month to reveal<br>your Soulmate's First Letter</p>
+<select id="month">
+<option value="">Select Your Birth Month</option>
+<option value="January">January</option>
+<option value="February">February</option>
+<option value="March">March</option>
+<option value="April">April</option>
+<option value="May">May</option>
+<option value="June">June</option>
+<option value="July">July</option>
+<option value="August">August</option>
+<option value="September">September</option>
+<option value="October">October</option>
+<option value="November">November</option>
+<option value="December">December</option>
+</select>
+<button onclick="check()">Reveal My Soulmate ❤️</button>
+<div id="result">
+Your Soulmate's Name Starts With
+<span id="letter"></span>
+<span id="msg"></span>
+</div>
+<p style="margin-top:20px"><a href="index.html">← Back to All Tools</a></p>
+</div>
+<script>
+function check(){
+let m=document.getElementById("month").value;
+if(!m){alert("Please select your month!");return;}
+let map={January:"S",February:"A",March:"R",April:"M",May:"P",June:"K",July:"N",August:"D",September:"V",October:"T",November:"L",December:"J"};
+let letter=map[m];
+document.getElementById("letter").innerText=letter;
+document.getElementById("msg").innerText="Tag someone whose name starts with "+letter+" 😍";
+document.getElementById("result").style.display="block";
+}
+</script>
+</body>
+  </html>
