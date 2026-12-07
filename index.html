@@ -62,8 +62,8 @@ function showMagic(name){
   let colors = ["Red ❤️","Purple 💜","Gold ✨","Blue 💙","Pink 🌸"];
   let color = colors[lucky % colors.length];
   document.getElementById('magic-sub').innerText = `Welcome back, ${name}!`;
-  document.getElementById('magic-result').style.display='block';
-  document.getElementById('magic-result').innerHTML = `Your Lucky Number: <b>${lucky}</b> | Your Lucky Color: <b>${color}</b> <br><br> <a href="#soulmate" style="color:white; text-decoration:underline;">Check Your Soulmate →</a>`;
+  document.getElementById('magic
+  document.getElementById('magic-result').innerHTML = `Your Lucky Number: <b>${lucky}</b> | Your Lucky Color: <b>${color}</b> <br><br> <a href="soulmate.html" style="color:white; background:#ff2d55; padding:10px 20px; border-radius:20px; text-decoration:none; font-weight:bold; display:inline-block;">💌 Check Your Soulmate →</a>`;
 }
 let saved = localStorage.getItem('toolply_name');
 if(saved) showMagic(saved);
