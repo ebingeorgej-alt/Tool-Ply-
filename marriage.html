@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marriage Calculator - When Will You Marry? | Tool Ply</title>
+<meta name="description" content="Free Marriage Calculator - Find when you will marry, your partner age, love marriage or arranged!">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#fff5f7;padding-bottom:30px}
+header{background:linear-gradient(135deg,#ff2e63,#ff8a00);color:#fff;text-align:center;padding:26px 15px;border-radius:0 0 25px 25px}
+header a{color:#fff;font-size:13px;text-decoration:none;opacity:.9}
+header h1{font-size:28px;margin-top:8px}
+header p{font-size:14px;opacity:.95;margin-top:5px}
+.box{max-width:500px;margin:18px auto;padding:0 14px}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 14px rgba(255,46,99,.08);border:1px solid #ffe0e8}
+.card label{font-size:14px;font-weight:700}
+.card input,.card select{width:100%;padding:13px;border:2px solid #ffd1dc;border-radius:12px;margin:8px 0 12px;font-size:15px;outline:none}
+.card button{width:100%;padding:14px;border:none;border-radius:12px;background:#ff2e63;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.result{display:none;margin-top:14px;background:#fff0f4;border-radius:14px;padding:18px;text-align:center}
+.result h2{font-size:22px}
+.result p{font-size:15px;line-height:1.6;margin-top:8px;color:#444}
+.big{font-size:48px}
+.shareBtn{background:#111 !important;margin-top:10px}
+.back{display:block;text-align:center;margin-top:16px;color:#ff2e63;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html">← Back to Tool Ply</a>
+<h1>💍 Marriage Calculator</h1>
+<p>When Will You Marry? Love or Arranged?</p>
+</header>
+
+<div class="box">
+<div class="card">
+<label>Your Name</label>
+<input id="mName" placeholder="e.g. Ebin">
+<label>Your Age</label>
+<input id="mAge" type="number" placeholder="e.g. 20">
+<label>Your Gender</label>
+<select id="mGender">
+<option value="Boy">Boy</option>
+<option value="Girl">Girl</option>
+</select>
+<button onclick="calcMarriage()">Reveal My Marriage Age 💍</button>
+
+<div id="mResult" class="result"></div>
+<button id="shareBtn" class="shareBtn" style="display:none" onclick="shareMarriage()">Share on WhatsApp 📲</button>
+</div>
+
+<a class="back" href="index.html">← Try Soulmate First Letter Too ❤️</a>
+</div>
+
+<script>
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%100000}return h}
+let finalAge=0, finalType='';
+function calcMarriage(){
+let name=document.getElementById('mName').value.trim();
+let age=parseInt(document.getElementById('mAge').value);
+if(!name||!age){alert('Enter name + age!');return}
+let h=hash(name.toLowerCase()+age);
+finalAge=age+3+(h%8);
+let partnerAge=finalAge-2+(h%4);
+finalType=(h%2==0)?'Love Marriage ❤️':'Arranged Marriage 💛';
+let year=2026+(finalAge-age);
+let r=document.getElementById('mResult');
+r.style.display='block';
+r.innerHTML='<div class="big">💍</div><h2>You Will Marry At '+finalAge+'</h2><p><b>Year:</b> '+year+'<br><b>Type:</b> '+finalType+'<br><b>Partner Age:</b> '+partnerAge+'<br><br>Your soulmate is waiting for you!</p>';
+document.getElementById('shareBtn').style.display='block';
+}
+function shareMarriage(){
+let t='I checked my Marriage Calculator! I will marry at '+finalAge+' - '+finalType+'! Check yours: https://ebingeorgej-alt.github.io/Tool-Ply-/marriage.html';
+window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+}
+</script>
+</body>
+</html>
