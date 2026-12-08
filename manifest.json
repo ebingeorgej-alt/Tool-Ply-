@@ -1,0 +1,15 @@
+{
+  "name": "Tool Ply - Free Magic Tools",
+  "short_name": "Tool Ply",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0f0f1a",
+  "theme_color": "#ff2e63",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
