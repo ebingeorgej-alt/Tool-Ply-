@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator | Tool Ply</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#F8F7F4;color:#1A1A1A}
+.top{max-width:800px;margin:0 auto;padding:40px 20px 0;text-align:center}
+.badge{background:#1A1A1A;color:#D4AF7A;padding:8px 18px;border-radius:100px;font-size:12px;letter-spacing:2px;font-weight:700}
+h1{font-family:'Playfair Display',serif;font-size:48px;margin:18px 0 10px;line-height:1.1}
+h1 span{color:#B8965A;font-style:italic}
+.sub{color:#666;font-size:17px}
+.card{max-width:700px;margin:30px auto;background:#fff;border-radius:28px;padding:36px;box-shadow:0 20px 50px rgba(0,0,0,0.06);border:1px solid #EDEBE6}
+label{font-weight:700;font-size:14px}
+input{width:100%;padding:16px;border:2px solid #EDEBE6;border-radius:14px;margin:10px 0 20px;font-size:16px;font-family:inherit}
+.btn{width:100%;background:#1A1A1A;color:#fff;padding:17px;border:none;border-radius:100px;font-size:17px;font-weight:800;cursor:pointer}
+.btn:hover{background:#B8965A}
+.result{background:#FFF8E8;border:1px solid #F0D9A0;border-radius:18px;padding:22px;text-align:center;margin-top:24px;display:none}
+.result b{font-size:28px}
+.back{display:block;text-align:center;margin:20px 0 40px;color:#888;text-decoration:none;font-weight:600}
+@media(max-width:600px){h1{font-size:36px}.card{margin:20px 12px;padding:26px 20px}}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="badge">TOOL PLY • FREE TOOL</div>
+<h1>Age Calculator, <span>Beautifully Simple.</span></h1>
+<p class="sub">Find your exact age in years, months and days - in one second.</p>
+</div>
+
+<div class="card">
+<label>YOUR DATE OF BIRTH</label>
+<input type="date" id="dob">
+<button class="btn" onclick="calcAge()">Calculate My Age →</button>
+<div class="result" id="res"></div>
+</div>
+
+<a class="back" href="index.html">← Back to All Tools</a>
+
+<script>
+function calcAge(){
+let d=document.getElementById('dob').value;
+if(!d) return alert('Select your birth date first ✨');
+let birth=new Date(d), now=new Date();
+let age=now.getFullYear()-birth.getFullYear();
+let m=now.getMonth()-birth.getMonth();
+if(m<0||(m===0&&now.getDate()<birth.getDate())) age--;
+document.getElementById('res').style.display='block';
+document.getElementById('res').innerHTML=`You are <b>${age} years</b> old ✨<br><span style="color:#666">And getting wiser every day!</span>`;
+}
+</script>
+</body>
+</html>
