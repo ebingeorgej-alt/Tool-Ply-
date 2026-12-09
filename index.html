@@ -1,323 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff2e63">
-<script>
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
-</script>
-  <meta name="google-site-verification" content="9p-yppK-Bg-LOwnIEfV9us-3K32556nqkyFICzPnNh0" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ToolPly - Free Online Tools | Age, BMI, Percentage Calculator & More</title>
-<meta name="description" content="Tool Ply - 13+ Free Online Tools. Age Calculator, BMI Calculator, EMI Calculator, Word Counter, Soulmate Calculator and more.">
-<meta name="keywords" content="free online tools, age calculator, bmi calculator, percentage calculator, password generator, word counter">
-<meta name="author" content="ToolPly">
-  <link rel="canonical" href="https://ebingeorgej-alt.github.io/Tool-Ply-/">
+<title>Tool Ply | All Tools. One Place. 100% Free.</title>
+<meta name="description" content="Tool Ply - All Tools One Place. PDF Tools, Image Tools, Calculator, Text Tools - 100% Free.">
 <style>
-  /* MAGIC STYLES */
-#magic-hero { box-shadow: 0 10px 40px rgba(124,58,237,0.5); }
-#magic-hero input { outline:none; }
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{min-height:100vh;color:white;text-align:center;padding:20px}
-#seasonBanner{font-size:48px;margin:10px 0;position:relative;z-index:2}
-h1{font-size:32px;position:relative;z-index:2}
-#seasonText{font-size:17px;margin:8px 0 4px;position:relative;z-index:2}
-#locationText{font-size:12px;opacity:.85;margin-bottom:20px;position:relative;z-index:2}
-.grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:520px;margin:0 auto;position:relative;z-index:2}
-.card{background:rgba(255,255,255,.22);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:22px;text-align:left}
-.card h2{font-size:22px;margin-bottom:10px;text-align:center}
-input,select{width:100%;padding:12px;border-radius:12px;border:none;margin:8px 0;font-size:15px}
-button{width:100%;padding:12px;border:none;border-radius:12px;background:#fff;color:#222;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
-button:active{transform:scale(.98)}
-.out{background:rgba(0,0,0,.35);padding:12px;border-radius:12px;word-break:break-all;font-size:16px;margin-top:10px;text-align:center}
-#qrImg{width:180px;height:180px;background:white;border-radius:12px;display:block;margin:12px auto;padding:8px}
-#timer{font-size:52px;font-weight:bold;text-align:center;margin:10px 0}
-.timer-btns{display:flex;gap:8px}
-.snow{position:fixed;top:-10px;pointer-events:none;animation:fall linear infinite;z-index:0;opacity:.85}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.footer{margin-top:20px;font-size:12px;opacity:.7;position:relative;z-index:2}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#0A1128;color:#fff;line-height:1.6}
+  a{text-decoration:none}
+  .topbar{background:#D4AF37;color:#0A1128;text-align:center;padding:8px;font-size:13px;font-weight:700}
+  header{padding:20px;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto}
+  .logo{font-size:24px;font-weight:900;color:#D4AF37}
+  .logo span{color:#fff;font-size:12px;display:block;letter-spacing:2px;font-weight:400}
+  .nav a{color:#D6DCEF;margin-left:18px;font-size:14px;font-weight:600}
+  .hero{text-align:center;padding:60px 20px 40px;background:radial-gradient(circle at 50% 20%,#1B2A52 0%,#0A1128 70%)}
+  .hero .icon{font-size:70px}
+  .hero h1{font-size:38px;line-height:1.2;margin:15px 0 10px}
+  .hero h1 span{color:#D4AF37}
+  .hero p{color:#C8CFE8;font-size:17px;max-width:600px;margin:0 auto}
+  .badge{display:inline-block;background:rgba(212,175,55,.15);border:1px solid #D4AF37;color:#D4AF37;padding:7px 18px;border-radius:20px;font-size:13px;margin-top:18px;font-weight:700}
+  .search{max-width:550px;margin:30px auto 0}
+  .search input{width:100%;padding:15px 20px;border-radius:30px;border:2px solid #2A3A6B;background:#111B3A;color:#fff;font-size:16px;outline:none}
+  .search input:focus{border-color:#D4AF37}
+  .section{max-width:1100px;margin:40px auto;padding:0 20px}
+  .section h2{color:#D4AF37;font-size:24px;margin-bottom:5px}
+  .section p{color:#AAB3D1;font-size:14px;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tool{background:#111B3A;border:1px solid #2A3A6B;border-radius:16px;padding:22px;text-align:center;cursor:pointer;transition:.2s}
+  .tool:hover{border-color:#D4AF37;transform:translateY(-3px)}
+  .tool div{font-size:38px}
+  .tool h3{font-size:17px;margin:10px 0 5px}
+  .tool p{color:#AAB3D1;font-size:13px;margin:0}
+  .tool span{display:inline-block;background:#D4AF37;color:#0A1128;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;margin-top:12px}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .feat{background:#111B3A;border:1px solid #2A3A6B;border-radius:16px;padding:22px;text-align:center}
+  .feat h3{color:#D4AF37;margin:8px 0 5px}
+  .feat p{color:#C8CFE8;font-size:14px;margin:0}
+  footer{text-align:center;padding:30px 20px;border-top:1px solid #2A3A6B;color:#8A94B5;font-size:13px}
+  footer a{color:#D4AF37;font-weight:700}
+  @media(max-width:700px){.grid,.features{grid-template-columns:1fr}.hero h1{font-size:30px}header{flex-direction:column;gap:10px}}
 </style>
 </head>
-<body id="body"><div id="magic-hero" style="text-align:center; padding:40px 20px; background: linear-gradient(135deg, #7c3aed, #ec4899, #f59e0b); border-radius:20px; color:white;">
-  <h1 id="magic-title">✨ Welcome to Tool Ply ✨</h1>
-  <p id="magic-sub">Your tools, made magical just for you</p>
-  <div id="magic-input-box">
-    <input id="userName" placeholder="What's your name? ✨" style="padding:12px; border-radius:25px; border:none; text-align:center; width:220px;">
-    <br><br>
-    <button onclick="saveMagic()" style="padding:12px 25px; border-radius:25px; border:none; background:white; color:#7c3aed; font-weight:bold; cursor:pointer;">Enter My Magic World →</button>
+<body>
+
+<div class="topbar">✨ 50+ Tools Added - All 100% FREE - No Sign Up ✨</div>
+
+<header>
+  <div class="logo">🧰 TOOL PLY<span>ALL TOOLS. ONE PLACE.</span></div>
+  <div class="nav"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="https://www.instagram.com/toolply2026">Instagram</a></div>
+</header>
+
+<section class="hero">
+  <div class="icon">🧰</div>
+  <h1>All Tools. <span>One Place.</span><br>100% Free. Forever.</h1>
+  <p>PDF Tools, Image Tools, Calculators, Text Tools & More.<br>No Sign Up. No Watermark. Just Use & Done.</p>
+  <div class="badge">⚡ Fast • 🔒 Safe • 💯 Free</div>
+  <div class="search"><input id="search" onkeyup="filterTools()" type="text" placeholder="🔍 Search tools... e.g. PDF, Image, Age..."></div>
+</section>
+
+<div class="section">
+  <h2>🔥 Most Popular Tools</h2>
+  <p>People love these tools the most</p>
+  <div class="grid" id="toolGrid">
+    <div class="tool" onclick="alert('Coming Soon - PDF to Word!')"><div>📄</div><h3>PDF to Word</h3><p>Convert PDF to editable Word in seconds</p><span>USE FREE →</span></div>
+    <div class="tool" onclick="alert('Coming Soon - Image Compressor!')"><div>🖼️</div><h3>Image Compressor</h3><p>Reduce image size without losing quality</p><span>USE FREE →</span></div>
+    <div class="tool" onclick="alert('Coming Soon - Age Calculator!')"><div>🎂</div><h3>Age Calculator</h3><p>Check your exact age in years, days & hours</p><span>USE FREE →</span></div>
+    <div class="tool" onclick="alert('Coming Soon - Word Counter!')"><div>✍️</div><h3>Word Counter</h3><p>Count words, characters & reading time</p><span>USE FREE →</span></div>
+    <div class="tool" onclick="alert('Coming Soon - QR Generator!')"><div>📱</div><h3>QR Generator</h3><p>Create QR code for link, text & WiFi</p><span>USE FREE →</span></div>
+    <div class="tool" onclick="alert('Coming Soon - Love Calculator!')"><div>💍</div><h3>Love Calculator</h3><p>Check your love match % instantly</p><span>USE FREE →</span></div>
+    <div class="tool" onclick="alert('Coming Soon - BMI Calculator!')"><div>⚖️</div><h3>BMI Calculator</h3><p>Check if your weight is healthy</p><span>USE FREE →</span></div>
+    <div class="tool" onclick="alert('Coming Soon - Password Generator!')"><div>🔐</div><h3>Password Generator</h3><p>Strong & safe password in 1 click</p><span>USE FREE →</span></div>
+    <div class="tool" onclick="alert('Coming Soon - YouTube Thumbnail Downloader!')"><div>🎬</div><h3>Thumbnail Downloader</h3><p>Download any YouTube thumbnail in HD</p><span>USE FREE →</span></div>
   </div>
-  <div id="magic-result" style="display:none; margin-top:15px;"></div>
-</div>
-<script>
-function saveMagic(){
-  let name = document.getElementById('userName').value.trim();
-  if(!name){ alert("Tell me your name first ✨"); return; }
-  localStorage.setItem('toolply_name', name);
-  showMagic(name);
-}
-function showMagic(name){
-  document.getElementById('magic-input-box').style.display='none';
-  document.getElementById('magic-title').innerText = "✨ " + name + "'s Magic World ✨";
-  let lucky = 0;
-  for(let c of name) lucky += c.charCodeAt(0);
-  lucky = (lucky % 9) + 1;
-  let colors = ["Red ❤️","Purple 💜","Gold ✨","Blue 💙","Pink 🌸"];
-  let color = colors[lucky % colors.length];
-  document.getElementById('magic-sub').innerText = "Welcome back, " + name + "!";
-  let result = document.getElementById('magic-result');
-  result.style.display='block';
-  result.innerHTML = "Your Lucky Number: <b>" + lucky + "</b> | Your Lucky Color: <b>" + color + "</b><br><br><button onclick=\"window.location.href='soulmate.html'\" style=\"padding:12px 22px; border-radius:25px; border:none; background:#ff2d55; color:white; font-weight:bold; cursor:pointer;\">💌 Check Your Soulmate →</button>";
-}
-let saved = localStorage.getItem('toolply_name');
-if(saved) showMagic(saved);
-</script>
-
-</script>
-  <div class="card"><h2>💰 SIP Calculator</h2>
-<label>Monthly Investment (₹)</label>
-<input type="number" id="sipAmt" placeholder="e.g. 5000">
-<label>Expected Return (% per year)</label>
-<input type="number" id="sipRate" placeholder="e.g. 12" value="12">
-<label>Time Period (Years)</label>
-<input type="number" id="sipYears" placeholder="e.g. 10">
-<button onclick="calcSIP()">Calculate SIP</button>
-<div id="sipOut" class="out">Result will appear here</div>
 </div>
 
-<script>
-function calcSIP(){
-let p = parseFloat(document.getElementById("sipAmt").value);
-let annual = parseFloat(document.getElementById("sipRate").value);
-let years = parseFloat(document.getElementById("sipYears").value);
-if(!p || !annual || !years){document.getElementById("sipOut").innerHTML="Fill all 3 boxes user!";return;}
-let i = annual/12/100;
-let n = years*12;
-let maturity = p * ((Math.pow(1+i,n)-1)/i) * (1+i);
-let invested = p*n;
-let gain = maturity-invested;
-document.getElementById("sipOut").innerHTML="Invested: ₹"+invested.toLocaleString('en-IN')+"<br>Wealth Gain: ₹"+gain.toFixed(0).toLocaleString('en-IN')+"<br><b>Total Value: ₹"+maturity.toFixed(0).toLocaleString('en-IN')+"</b>";
-}
-</script>
-  <div class="card"><h2>✍️ Character Counter</h2>
-<label>Type or Paste Text</label>
-<textarea id="charText" oninput="countChar()" rows="4" style="width:100%;padding:10px;margin:5px 0;border-radius:8px;" placeholder="Type here..."></textarea>
-<button onclick="countChar()">Count</button>
-<div id="charOut" class="out">Characters: 0 | Words: 0</div>
-</div>
-
-<script>
-function countChar(){
-let t = document.getElementById("charText").value;
-let chars = t.length;
-let words = t.trim()=="" ? 0 : t.trim().split(/\s+/).length;
-document.getElementById("charOut").innerHTML="Characters: "+chars+" | Words: "+words+"<br>Without Spaces: "+t.replace(/\s/g,'').length;
-}
-</script>
-<script>
-function calcPerc(){
-let p = document.getElementById("percP").value;
-let n = document.getElementById("percN").value;
-if(p=="" || n==""){document.getElementById("percOut").innerHTML="Please enter both values";return;}
-let ans = (p/100)*n;
-document.getElementById("percOut").innerHTML = p + "% of " + n + " = " + ans;
-}
-</script>
-<!-- 1 PASSWORD -->
-<div class="card"><h2>🔐 Password Generator</h2>
-<label>Length: <span id="lenVal">16</span></label>
-<input type="range" id="plen" min="6" max="32" value="16" oninput="document.getElementById('lenVal').innerText=this.value">
-<label><input type="checkbox" id="sym" checked style="width:auto"> Include Symbols</label>
-<button onclick="genPass()">Generate Password</button>
-<div id="passOut" class="out">Your password will appear here</div>
-<button onclick="copyPass()">Copy Password</button></div>
-
-<!-- 2 QR -->
-<div class="card"><h2>📷 QR Code Generator</h2>
-<input type="text" id="qrText" placeholder="Enter text or link...">
-<button onclick="genQR()">Generate QR Code</button>
-<img id="qrImg" style="display:none">
-<p style="text-align:center;font-size:13px" id="qrHint"></p></div>
-
-<!-- 3 POMODORO -->
-<div class="card"><h2>🍅 Pomodoro Timer</h2>
-<div id="timer">25:00</div>
-<p style="text-align:center;font-size:13px" id="pomoStatus">Ready to focus? 25 min focus</p>
-<div class="timer-btns"><button onclick="startPomo()">Start</button><button onclick="pausePomo()">Pause</button><button onclick="resetPomo()">Reset</button></div>
-<div class="timer-btns"><button onclick="setPomo(25,'Focus')">25 Focus</button><button onclick="setPomo(5,'Short Break')">5 Break</button><button onclick="setPomo(15,'Long Break')">15 Break</button></div></div>
-
-<!-- 4 UNIT CONVERTER -->
-<div class="card"><h2>📏 Unit Converter</h2>
-<select id="unitType" onchange="updateUnits()">
-<option value="length">Length</option>
-<option value="weight">Weight</option>
-<option value="temp">Temperature</option>
-</select>
-<input type="number" id="unitVal" placeholder="Enter value e.g. 100" value="100">
-<div style="display:flex;gap:8px"><select id="fromUnit"></select><select id="toUnit"></select></div>
-<button onclick="convertUnit()">Convert</button>
-<div id="unitOut" class="out">Result will appear here</div></div>
-
-<!-- 5 USERNAME -->
-<div class="card"><h2>😎 Username Generator</h2>
-<input type="text" id="nameInput" placeholder="Enter your name / word e.g. Ebin">
-<select id="styleSel"><option value="cool">Cool Style</option><option value="gamer">Gamer Style</option><option value="cute">Cute Style</option><option value="pro">Pro Style</option></select>
-<button onclick="genUser()">Generate Username</button>
-<div id="userOut" class="out">Your username will appear here</div>
-<button onclick="copyUser()">Copy Username</button></div>
-
-</div>
-<p class="footer">Auto Season • Changes worldwide by Date & Country • Made by Ebin</p>
-<script>
-// SEASON
-const now=new Date(); const month=now.getMonth()+1; const day=now.getDate();
-const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
-const southern=["Australia","New_Zealand","Argentina","Chile","Brazil","South_Africa","Peru","Uruguay","Fiji","Sydney","Melbourne","Auckland","Sao_Paulo","Santiago","Buenos_Aires","Cape_Town"];
-const isSouthern=southern.some(z=>tz.includes(z));
-const hemi=isSouthern?"Southern":"Northern";
-function getSeason(m){ if(!isSouthern){ if([12,1,2].includes(m)) return "Winter"; if([3,4,5].includes(m)) return "Spring"; if([6,7,8].includes(m)) return "Summer"; return "Autumn"; } else { if([12,1,2].includes(m)) return "Summer"; if([3,4,5].includes(m)) return "Autumn"; if([6,7,8].includes(m)) return "Winter"; return "Spring"; } }
-const season=getSeason(month);
-let festival=null;
-if(month==12) festival={name:"Christmas 🎄",emoji:"🎄🎅❄️",bg:"linear-gradient(135deg,#0b3d2e,#c62828)",msg:"Merry Christmas! Santa season is ON!"};
-else if(month==1&&day==1) festival={name:"New Year 🎆",emoji:"🎆🥂✨",bg:"linear-gradient(135deg,#0f2027,#2c5364)",msg:"Happy New Year!"};
-else if(month==2&&day>=12&&day<=15) festival={name:"Valentine's Day 💖",emoji:"💖🌹💘",bg:"linear-gradient(135deg,#ff416c,#ff4b2b)",msg:"Love is in the air!"};
-else if(month==10&&day>=28) festival={name:"Halloween 🎃",emoji:"🎃👻🦇",bg:"linear-gradient(135deg,#1a1a1a,#ff6d00)",msg:"Trick or Treat!"};
-else if(month==3&&day>=3&&day<=18) festival={name:"Holi 🌈 - India",emoji:"🌈🎨💜",bg:"linear-gradient(135deg,#ff00cc,#333399)",msg:"Happy Holi!"};
-else if(month==10&&day>=18&&day<=22) festival={name:"Diwali 🪔 - India",emoji:"🪔✨🎇",bg:"linear-gradient(135deg,#3a1c00,#ff8f00)",msg:"Happy Diwali!"};
-else if(month==8&&day>=20&&day<=31) festival={name:"Onam 🌸 - Kerala",emoji:"🌸🌼🥥",bg:"linear-gradient(135deg,#00695c,#ffca28)",msg:"Happy Onam!"};
-else if(month==11&&day>=22&&day<=28) festival={name:"Thanksgiving 🦃 - USA",emoji:"🦃🍁🥧",bg:"linear-gradient(135deg,#bf360c,#ff9800)",msg:"Happy Thanksgiving!"};
-const themes={"Winter":{emoji:"❄️☃️🧣",bg:"linear-gradient(135deg,#0f2027,#203a43,#2c5364)",msg:"Cozy Winter"},"Summer":{emoji:"☀️🏖️🍉",bg:"linear-gradient(135deg,#ff9966,#ff5e62)",msg:"Hot Summer Vibes"},"Spring":{emoji:"🌸🌷🦋",bg:"linear-gradient(135deg,#ff9a9e,#fecfef)",msg:"Spring Bloom"},"Autumn":{emoji:"🍂🍁🎃",bg:"linear-gradient(135deg,#8d6e63,#ff7043)",msg:"Golden Autumn"}};
-let active=festival||{name:season+" "+themes[season].emoji,emoji:themes[season].emoji,bg:themes[season].bg,msg:themes[season].msg};
-document.getElementById("body").style.background=active.bg;
-document.getElementById("seasonBanner").innerText=active.emoji;
-document.getElementById("seasonText").innerText=active.name+" • "+active.msg;
-document.getElementById("locationText").innerText="Your Hemisphere: "+hemi+" • Timezone: "+tz+" • Date: "+now.toDateString();
-if(active.name.includes("Christmas")||season=="Winter"){for(let i=0;i<20;i++){let s=document.createElement("div");s.className="snow";s.innerText="❄️";s.style.left=Math.random()*100+"vw";s.style.fontSize=(12+Math.random()*14)+"px";s.style.animationDuration=(5+Math.random()*5)+"s";document.body.appendChild(s);}}
-else if(season=="Autumn"){for(let i=0;i<15;i++){let s=document.createElement("div");s.className="snow";s.innerText="🍂";s.style.left=Math.random()*100+"vw";s.style.fontSize="18px";s.style.animationDuration=(5+Math.random()*4)+"s";document.body.appendChild(s);}}
-else if(season=="Spring"){for(let i=0;i<15;i++){let s=document.createElement("div");s.className="snow";s.innerText="🌸";s.style.left=Math.random()*100+"vw";s.style.fontSize="16px";s.style.animationDuration=(5+Math.random()*4)+"s";document.body.appendChild(s);}}
-
-// PASSWORD
-function genPass(){let len=document.getElementById("plen").value; let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"; if(document.getElementById("sym").checked) chars+="!@#$%^&*()_+"; let p=""; for(let i=0;i<len;i++) p+=chars.charAt(Math.floor(Math.random()*chars.length)); document.getElementById("passOut").innerText=p;}
-function copyPass(){navigator.clipboard.writeText(document.getElementById("passOut").innerText); alert("Password Copied!");}
-// QR
-function genQR(){let v=document.getElementById("qrText").value; if(!v){alert("Type something first!");return;} let img=document.getElementById("qrImg"); img.src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(v); img.style.display="block"; document.getElementById("qrHint").innerText="Scan this QR for: "+v;}
-// POMODORO
-let total=25*60, left=total, timerInt=null;
-function updateTimer(){let m=Math.floor(left/60), s=left%60; document.getElementById("timer").innerText=String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');}
-function startPomo(){if(timerInt) return; document.getElementById("pomoStatus").innerText="Focusing..."; timerInt=setInterval(()=>{left--; updateTimer(); if(left<=0){clearInterval(timerInt); timerInt=null; alert("Time's up! Take a break!");}},1000);}
-function pausePomo(){clearInterval(timerInt); timerInt=null; document.getElementById("pomoStatus").innerText="Paused.";}
-function resetPomo(){pausePomo(); left=total; updateTimer();}
-function setPomo(min,label){pausePomo(); total=min*60; left=total; updateTimer(); document.getElementById("pomoStatus").innerText=label+" - "+min+" min";}
-// UNIT CONVERTER
-const units={length:["Meters","Kilometers","Centimeters","Miles","Feet","Inches"],weight:["Kilograms","Grams","Pounds","Ounces"],temp:["Celsius","Fahrenheit","Kelvin"]};
-function updateUnits(){let t=document.getElementById("unitType").value; let f=document.getElementById("fromUnit"), to=document.getElementById("toUnit"); f.innerHTML=""; to.innerHTML=""; units[t].forEach(u=>{f.innerHTML+="<option>"+u+"</option>"; to.innerHTML+="<option>"+u+"</option>";}); to.selectedIndex=1;}
-updateUnits();
-function convertUnit(){let t=document.getElementById("unitType").value, v=parseFloat(document.getElementById("unitVal").value), f=document.getElementById("fromUnit").value, to=document.getElementById("toUnit").value, r=0;
-if(t=="length"){let m={Meters:1,Kilometers:1000,Centimeters:0.01,Miles:1609.34,Feet:0.3048,Inches:0.0254}; r=v*m[f]/m[to];}
-if(t=="weight"){let m={Kilograms:1,Grams:0.001,Pounds:0.453592,Ounces:0.0283495}; r=v*m[f]/m[to];}
-if(t=="temp"){let c=v; if(f=="Fahrenheit") c=(v-32)*5/9; if(f=="Kelvin") c=v-273.15; if(to=="Fahrenheit") r=c*9/5+32; else if(to=="Kelvin") r=c+273.15; else r=c;}
-document.getElementById("unitOut").innerText=v+" "+f+" = "+r.toFixed(2)+" "+to;}
-// USERNAME
-function genUser(){let name=document.getElementById("nameInput").value.trim().toLowerCase().replace(/ /g,"_")||"user"; let style=document.getElementById("styleSel").value; let num=Math.floor(Math.random()*99)+1; let out="";
-if(style=="cool") out=["x_"+name,"its_"+name,"real_"+name+num,"_"+name+"_official"][Math.floor(Math.random()*4)];
-if(style=="gamer") out=[name+"_yt",name+"_gaming",name+"_pro"+num,"x"+name+"x"][Math.floor(Math.random()*4)];
-if(style=="cute") out=[name+"_cutie","lil_"+name,"_"+name+"_babe",name+"_xoxo"][Math.floor(Math.random()*4)];
-if(style=="pro") out=[name+".official",name+"_hq",name+"_works",name+"_editz"][Math.floor(Math.random()*4)];
-document.getElementById("userOut").innerText=out;}
-function copyUser(){navigator.clipboard.writeText(document.getElementById("userOut").innerText); alert("Username Copied!");}
-</script>
-  <div style="text-align:center; margin-top:20px;">
-<a href="age-calculator.html">🎂 Age Calculator</a><br><br>
-<a href="emi-calculator.html">💰 EMI Calculator</a><br><br>
-    <a href="word-counter.html">✍️ Word Counter</a><br><br>
-<a href="bmi-calculator.html">⚖️ BMI Calculator</a>
-    <a href="love.html">❤️ Love Calculator</a>
-    <a href="soulmate.html" style="text-decoration:none;color:black">
-<div style="background:white;padding:20px;border-radius:15px;margin:10px;box-shadow:0 3px 10px rgba(0,0,0,0.1);text-align:center">
-<div style="font-size:35px">💌</div>
-<h3 style="margin:10px 0 5px">Soulmate Initial</h3>
-<p style="color:#666;margin:0;font-size:14px">Birth Month = Soulmate's First Letter</p>
-<p style="color:#ff2d55;font-weight:bold;margin-top:8px">Try Now →</p>
-</div>
-    </a>
-<div class="card" onclick="window.location.href='currency.html' ">
-<h2>💵 Currency Converter</h2>
-<p>USD, EUR, INR & more - Live Rates</p>
-<button>Try Now</button>
-</div>
-<div class="card" onclick="window.location.href='calorie.html'">
-<h2>🍎 Calorie Calculator</h2>
-<p>Know your daily calories & BMR</p>
-<button>Try Now</button>
-</div>
+<div class="section">
+  <h2>Why Tool Ply?</h2>
+  <p>The simplest tool site on the internet</p>
+  <div class="features">
+    <div class="feat"><div style="font-size:35px">⚡</div><h3>Super Fast</h3><p>No ads blocking you. Open tool, use, done.</p></div>
+    <div class="feat"><div style="font-size:35px">🔒</div><h3>100% Safe</h3><p>Your files never leave your device. Private by design.</p></div>
+    <div class="feat"><div style="font-size:35px">💯</div><h3>100% Free</h3><p>All tools free forever. No premium, no hidden charges.</p></div>
   </div>
-  <footer>
-<a href="about-us.html">About Us</a> |
-<a href="contact-us.html">Contact Us</a> |
-<a href="privacy-policy.html">Privacy Policy</a> |
-    <a href="terms-and-conditions.html">Terms & Conditions</a>
-<a href="blog.html">Blog</a>
-    <script>
-function toggleLight(){
-document.body.classList.toggle("light");
-if(document.body.classList.contains("light")){
-localStorage.setItem("toolply-light","on");
-}else{
-localStorage.setItem("toolply-light","off");
-}
-}
-if(localStorage.getItem("toolply-light")=="on"){
-document.body.classList.add("light");
+  <div style="text-align:center;margin-top:25px"><a href="https://www.instagram.com/toolply2026" style="display:inline-block;background:#D4AF37;color:#0A1128;padding:13px 30px;border-radius:30px;font-weight:900">Follow @toolply2026 →</a></div>
+</div>
+
+<footer>
+  © 2026 Tool Ply. All Rights Reserved.<br>
+  <a href="privacy.html">Privacy Policy</a> • <a href="https://www.instagram.com/toolply2026">Instagram</a> • <a href="https://www.facebook.com/toolply2026">Facebook</a><br>
+  All Tools. One Place. 100% Free. 🧰
+</footer>
+
+<script>
+function filterTools(){
+  var q = document.getElementById('search').value.toLowerCase();
+  var tools = document.getElementById('toolGrid').children;
+  for(var i=0;i<tools.length;i++){
+    var txt = tools[i].innerText.toLowerCase();
+    tools[i].style.display = txt.includes(q) ? 'block' : 'none';
+  }
 }
 </script>
-<style>
-body.light{background:white !important;color:black !important}
-body.light .card{background:#f1f5f9 !important;color:black !important}
-body.light input, body.light textarea{background:white !important;color:black !important}
-body.light h1, body.light h2, body.light p{color:black !important}
-</style>
-    <!-- LOVE -->
-<div id="love" style="display:none;" class="card">
-<!-- CURRENCY -->
-<div id="currency" style="display:none;" class="card">
-<!-- CALORIE -->
-<div id="calorie" style="display:none;" class="card">
-<script>
-function showTool(id){
-document.getElementById('love').style.display='none';
-document.getElementById('currency').style.display='none';
-document.getElementById('calorie').style.display='none';
-document.getElementById(id).style.display='block';
-window.scrollTo(0,document.getElementById(id).offsetTop-20);
-}
-function calcLove(){
-let a=document.getElementById('name1').value; let b=document.getElementById('name2').value;
-if(!a||!b){alert('Enter both names');return;}
-let s=a.toLowerCase()+b.toLowerCase(); let total=0;
-for(let i=0;i<s.length;i++){total+=s.charCodeAt(i);}
-let p=(total%41)+60;
-document.getElementById('loveResult').innerText=a+' ❤️ '+b+' = '+p+'% Love!';
-}
-function convertCur(){
-let amt=parseFloat(document.getElementById('amt').value)||0;
-let rates={USD:83,INR:1,EUR:90};
-let from=document.getElementById('fromCur').value; let to=document.getElementById('toCur').value;
-let inr=amt*rates[from]; let res=inr/rates[to];
-document.getElementById('curResult').innerText=amt+' '+from+' = '+res.toFixed(2)+' '+to;
-}
-function calcCal(){
-let age=+document.getElementById('cAge').value; let w=+document.getElementById('cWeight').value; let h=+document.getElementById('cHeight').value;
-let g=document.getElementById('cGender').value;
-let bmr = g=='male' ? (10*w+6.25*h-5*age+5) : (10*w+6.25*h-5*age-161);
-document.getElementById('calResult').innerText='Your BMR: '+Math.round(bmr)+' calories/day. To maintain: '+Math.round(bmr*1.4)+' cal/day';
-}
-  </script>
-  <!-- MARRIAGE CALCULATOR - NEW - DON'T DELETE OLD -->
-<div class="card" id="marriageCard" style="display:block !important;">
-<h2>💍 Marriage Calculator - NEW!</h2>
-<p>When will you marry? Love or Arranged?</p>
-<a href="marriage.html" style="display:block;background:#ff2e63;color:#fff;padding:12px;border-radius:12px;text-align:center;text-decoration:none;margin-top:10px;font-weight:700;">Check Now → 💍</a>
-</div>
-</div>
+
 </body>
-                                          </html>
+  </html>
