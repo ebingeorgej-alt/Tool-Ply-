@@ -3,194 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tool Ply | All Tools. One Place. 100% Free.</title>
-<meta name="description" content="Tool Ply - All Tools One Place. PDF Tools, Image Tools, Calculator, Text Tools - 100% Free.">
+<title>Tool Ply - Free Premium Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-  body{background:#0A1128;color:#fff;line-height:1.6}
-  a{text-decoration:none}
-  .topbar{background:#D4AF37;color:#0A1128;text-align:center;padding:8px;font-size:13px;font-weight:700}
-  header{padding:20px;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto}
-  .logo{font-size:24px;font-weight:900;color:#D4AF37}
-  .logo span{color:#fff;font-size:12px;display:block;letter-spacing:2px;font-weight:400}
-  .nav a{color:#D6DCEF;margin-left:18px;font-size:14px;font-weight:600}
-  .hero{text-align:center;padding:60px 20px 40px;background:radial-gradient(circle at 50% 20%,#1B2A52 0%,#0A1128 70%)}
-  .hero .icon{font-size:70px}
-  .hero h1{font-size:38px;line-height:1.2;margin:15px 0 10px}
-  .hero h1 span{color:#D4AF37}
-  .hero p{color:#C8CFE8;font-size:17px;max-width:600px;margin:0 auto}
-  .badge{display:inline-block;background:rgba(212,175,55,.15);border:1px solid #D4AF37;color:#D4AF37;padding:7px 18px;border-radius:20px;font-size:13px;margin-top:18px;font-weight:700}
-  .search{max-width:550px;margin:30px auto 0}
-  .search input{width:100%;padding:15px 20px;border-radius:30px;border:2px solid #2A3A6B;background:#111B3A;color:#fff;font-size:16px;outline:none}
-  .search input:focus{border-color:#D4AF37}
-  .section{max-width:1100px;margin:40px auto;padding:0 20px}
-  .section h2{color:#D4AF37;font-size:24px;margin-bottom:5px}
-  .section p{color:#AAB3D1;font-size:14px;margin-bottom:20px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .tool{background:#111B3A;border:1px solid #2A3A6B;border-radius:16px;padding:22px;text-align:center;cursor:pointer;transition:.2s}
-  .tool:hover{border-color:#D4AF37;transform:translateY(-3px)}
-  .tool div{font-size:38px}
-  .tool h3{font-size:17px;margin:10px 0 5px}
-  .tool p{color:#AAB3D1;font-size:13px;margin:0}
-  .tool span{display:inline-block;background:#D4AF37;color:#0A1128;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;margin-top:12px}
-  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
-  .feat{background:#111B3A;border:1px solid #2A3A6B;border-radius:16px;padding:22px;text-align:center}
-  .feat h3{color:#D4AF37;margin:8px 0 5px}
-  .feat p{color:#C8CFE8;font-size:14px;margin:0}
-  footer{text-align:center;padding:30px 20px;border-top:1px solid #2A3A6B;color:#8A94B5;font-size:13px}
-  footer a{color:#D4AF37;font-weight:700}
-  @media(max-width:700px){.grid,.features{grid-template-columns:1fr}.hero h1{font-size:30px}header{flex-direction:column;gap:10px}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#fff;line-height:1.6;min-height:100vh}
+a{text-decoration:none}
+.topbar{background:#0008;backdrop-filter:blur(10px);padding:12px 20px;text-align:center;font-size:14px;font-weight:700;position:relative;z-index:5}
+.hero{text-align:center;padding:45px 20px 20px;position:relative;z-index:5}
+.hero h1{font-size:52px;line-height:1.1;font-weight:800}
+.hero h1 span{color:#D4AF7A}
+.hero p{color:#E8E8F0;font-size:17px;margin-top:12px;max-width:600px;margin-left:auto;margin-right:auto}
+.search-box{max-width:500px;margin:25px auto 0;position:relative;z-index:5}
+.search-box input{width:100%;padding:16px 20px;border-radius:100px;border:none;font-size:16px;outline:none;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;padding:25px 20px;max-width:1100px;margin:0 auto;position:relative;z-index:5}
+.card{background:rgba(19,35,63,0.92);border:1px solid rgba(255,255,255,0.12);border-radius:22px;padding:28px;text-align:center;backdrop-filter:blur(10px)}
+.card h3{font-size:22px;margin:12px 0 6px}
+.card p{color:#9AA8C7;font-size:15px;min-height:42px}
+.card a{display:inline-block;margin-top:16px;background:#D4AF7A;color:#1A1A1A;padding:12px 26px;border-radius:100px;font-weight:800;font-size:15px}
+.card a:hover{background:#fff}
+.footer{text-align:center;padding:30px 20px;color:#C8C8D8;font-size:14px;position:relative;z-index:5}
+.footer a{color:#D4AF7A;margin:0 8px;font-weight:600}
+@media(max-width:600px){.hero h1{font-size:36px}}
 </style>
 </head>
 <body>
- <!-- 🌍 WORLD FESTIVAL ENGINE - PREMIUM -->
-<style>
-.fall{position:fixed;top:-40px;z-index:1;pointer-events:none;animation:fall linear infinite;}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg);}}
-#fest-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;transition:background 0.8s;}
-#fest-layer{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden;}
-.main-content{position:relative;z-index:2;}
-.fest-btn{padding:9px 13px;border-radius:100px;border:2px solid #fff3;background:#0008;color:#fff;font-weight:700;cursor:pointer;font-size:13px;margin:3px;}
-.fest-btn.active{background:#D4AF7A;color:#1A1A1A;border-color:#D4AF7A;}
-</style>
-<div id="fest-bg"></div>
-<div id="fest-layer"></div>
-
-<div style="position:relative;z-index:3;text-align:center;padding:14px 10px 6px;">
-<div id="fest-badge" style="display:inline-block;background:#1A1A1A;color:#D4AF7A;padding:10px 20px;border-radius:100px;font-weight:800;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,0.4);">❄️ WINTER MAGIC</div>
-<div style="margin-top:10px;max-width:900px;margin-left:auto;margin-right:auto;">
-<button class="fest-btn active" onclick="setFest('winter',this)">❄️ Winter</button>
-<button class="fest-btn" onclick="setFest('christmas',this)">🎄 Christmas</button>
-<button class="fest-btn" onclick="setFest('newyear',this)">🎆 New Year</button>
-<button class="fest-btn" onclick="setFest('spring',this)">🌸 Spring</button>
-<button class="fest-btn" onclick="setFest('valentine',this)">💘 Valentine</button>
-<button class="fest-btn" onclick="setFest('holi',this)">🎨 Holi</button>
-<button class="fest-btn" onclick="setFest('onam',this)">🌼 Onam</button>
-<button class="fest-btn" onclick="setFest('eid',this)">🌙 Eid</button>
-<button class="fest-btn" onclick="setFest('diwali',this)">🪔 Diwali</button>
-<button class="fest-btn" onclick="setFest('halloween',this)">🎃 Halloween</button>
-<button class="fest-btn" onclick="setFest('tomatina',this)">🍅 La Tomatina</button>
-<button class="fest-btn" onclick="setFest('autumn',this)">🍂 Autumn</button>
-<button class="fest-btn" onclick="setFest('summer',this)">☀️ Summer</button>
-<button class="fest-btn" onclick="setFest('easter',this)">🐣 Easter</button>
-<button class="fest-btn" onclick="setFest('ramadan',this)">🕌 Ramadan</button>
-</div>
-</div>
-
+<!-- REAL WORLD FESTIVAL + TIME BACKGROUND - NO BUTTONS, NO EMOJI RAIN -->
+<div id="fest-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;"></div>
 <script>
-const FESTS={
-winter:{bg:'linear-gradient(180deg,#0F1B33,#1E3A5F,#2A4A7A)',badge:'❄️ WINTER MAGIC • SNOW WORLD',emojis:['❄️','☃️','🎅','🧣']},
-christmas:{bg:'linear-gradient(180deg,#0F2A1A,#1A4A2A,#2A5A2A)',badge:'🎄 MERRY CHRISTMAS • SANTA IS HERE',emojis:['🎄','🎅','🎁','❄️','⭐','🦌']},
-newyear:{bg:'linear-gradient(180deg,#0A0A1A,#1A1A3A,#3A1A5A)',badge:'🎆 HAPPY NEW YEAR • FIREWORKS WORLD',emojis:['🎆','🎇','🥂','✨','🎉','⭐']},
-spring:{bg:'linear-gradient(180deg,#2B1A2E,#5A2A4A,#7A3A5A)',badge:'🌸 SPRING BLOOM • FRESH & BRIGHT',emojis:['🌸','🌷','🌹','🦋','🌿','🌺']},
-valentine:{bg:'linear-gradient(180deg,#2A0A1A,#5A0A2A,#8A1A3A)',badge:'💘 VALENTINE • LOVE IS IN THE AIR',emojis:['❤️','💘','🌹','💖','💕','😍']},
-holi:{bg:'linear-gradient(135deg,#FF2E63,#FF9F00,#00D2A8,#7C3AED,#FF2E63)',badge:'🎨 HAPPY HOLI • COLOURS EVERYWHERE',emojis:['🎨','🟣','🟢','🔴','🟡','🔵','🟠','💜']},
-onam:{bg:'linear-gradient(180deg,#2A1A00,#5A3A00,#8A5A00)',badge:'🌼 HAPPY ONAM • POOKALAM & SADHYA',emojis:['🌼','🌸','🌺','🌻','🪔','🍌','🌿']},
-eid:{bg:'linear-gradient(180deg,#0A1A2A,#0F3A2A,#1A5A3A)',badge:'🌙 EID MUBARAK • BLESSINGS WORLD',emojis:['🌙','⭐','🕌','🤲','💚','✨']},
-diwali:{bg:'linear-gradient(180deg,#1A0A00,#3A1A00,#5A2A00)',badge:'🪔 HAPPY DIWALI • FESTIVAL OF LIGHTS',emojis:['🪔','✨','🎇','💥','🌟','🏮']},
-halloween:{bg:'linear-gradient(180deg,#0A0A0A,#1A0A1A,#2A0A00)',badge:'🎃 HAPPY HALLOWEEN • SPOOKY WORLD',emojis:['🎃','👻','🦇','🕷️','💀','🕸️','🍬']},
-tomatina:{bg:'linear-gradient(180deg,#2A0505,#5A0A0A,#8A0A0A)',badge:'🍅 LA TOMATINA • TOMATO FIGHT WORLD',emojis:['🍅','🍅','🍅','🍅','🔴','🎉']},
-autumn:{bg:'linear-gradient(180deg,#2A1A0F,#4A2A0F,#6B3A0F)',badge:'🍂 AUTUMN GLOW • FALLING LEAVES',emojis:['🍂','🍁','🍃','🌰','🍄','🧡']},
-summer:{bg:'linear-gradient(180deg,#1A2A1A,#2D4A2A,#E88A00)',badge:'☀️ SUMMER VIBES • SUN & BEACH',emojis:['☀️','🌴','🏖️','🍹','🍦','🌊']},
-easter:{bg:'linear-gradient(180deg,#2A3A5A,#5A6A8A,#8AA8D8)',badge:'🐣 HAPPY EASTER • EGG HUNT WORLD',emojis:['🐣','🥚','🐰','🌷','🌸','💐']},
-ramadan:{bg:'linear-gradient(180deg,#0A1A1A,#1A2A3A,#0F4A3A)',badge:'🕌 RAMADAN KAREEM • PEACEFUL WORLD',emojis:['🕌','🌙','⭐','🤲','💚','✨']}
-};
-function setFest(name,btn){
-  let f=FESTS[name];
-  document.getElementById('fest-bg').style.background=f.bg;
-  document.getElementById('fest-badge').innerText=f.badge;
-  document.querySelectorAll('.fest-btn').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  let layer=document.getElementById('fest-layer');
-  layer.innerHTML='';
-  for(let i=0;i<28;i++){
-    let s=document.createElement('span');
-    s.className='fall';
-    s.innerText=f.emojis[Math.floor(Math.random()*f.emojis.length)];
-    s.style.left=Math.random()*100+'%';
-    s.style.fontSize=(16+Math.random()*28)+'px';
-    s.style.animationDuration=(3+Math.random()*5)+'s';
-    s.style.animationDelay=(Math.random()*3)+'s';
-    s.style.opacity='0.9';
-    layer.appendChild(s);
-  }
-  localStorage.setItem('toolply_fest',name);
-}
-// Auto by date - Christmas in Dec, Holi in Mar, Onam in Aug/Sep, Diwali in Oct/Nov etc.
 let m=new Date().getMonth()+1, d=new Date().getDate();
-let auto='winter';
-if(m==12 && d>=20) auto='christmas';
-else if(m==1 && d<=5) auto='newyear';
-else if(m==2) auto='valentine';
-else if(m==3) auto='holi';
-else if(m==8 || m==9) auto='onam';
-else if(m==10) auto='halloween';
-else if(m==8 && d>=25) auto='tomatina';
-else if(m==11) auto='diwali';
-let saved=localStorage.getItem('toolply_fest');
-setFest(saved||auto, null);
- </script>
-<div class="topbar">✨ 50+ Tools Added - All 100% FREE - No Sign Up ✨</div>
-
-<header>
-  <div class="logo">🧰 TOOL PLY<span>ALL TOOLS. ONE PLACE.</span></div>
-  <div class="nav"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="https://www.instagram.com/toolply2026">Instagram</a></div><a href="https://www.facebook.com/share/1EMRAh13cR/">Facebook</a>
-</header>
-
-<section class="hero">
-  <div class="icon">🧰</div>
-  <h1>All Tools. <span>One Place.</span><br>100% Free. Forever.</h1>
-  <p>PDF Tools, Image Tools, Calculators, Text Tools & More.<br>No Sign Up. No Watermark. Just Use & Done.</p>
-  <div class="badge">⚡ Fast • 🔒 Safe • 💯 Free</div>
-  <div class="search"><input id="search" onkeyup="filterTools()" type="text" placeholder="🔍 Search tools... e.g. PDF, Image, Age..."></div>
-</section>
-
-<div class="section">
-  <h2>🔥 Most Popular Tools</h2>
-  <p>People love these tools the most</p>
-  <div class="grid" id="toolGrid">
-    <div class="tool" onclick="alert('Coming Soon - PDF to Word!')"><div>📄</div><h3>PDF to Word</h3><p>Convert PDF to editable Word in seconds</p><span>USE FREE →</span></div>
-    <div class="tool" onclick="alert('Coming Soon - Image Compressor!')"><div>🖼️</div><h3>Image Compressor</h3><p>Reduce image size without losing quality</p><span>USE FREE →</span></div>
-    <div style="background:#13233F;border:1px solid #24365E;border-radius:22px;padding:28px;text-align:center;">
-  <div style="font-size:42px;">🎂</div>
-  <h3 style="color:#fff;font-size:22px;margin:12px 0 6px;">Age Calculator</h3>
-  <p style="color:#9AA8C7;font-size:15px;">Find your exact age in years, months & days</p>
-  <a href="age.html" style="display:inline-block;margin-top:16px;background:#D4AF7A;color:#1A1A1A;padding:12px 26px;border-radius:100px;text-decoration:none;font-weight:800;">Calculate Age →</a>
-    </div>
-    <div class="tool" onclick="alert('Coming Soon - Word Counter!')"><div>✍️</div><h3>Word Counter</h3><p>Count words, characters & reading time</p><span>USE FREE →</span></div>
-    <div class="tool" onclick="alert('Coming Soon - QR Generator!')"><div>📱</div><h3>QR Generator</h3><p>Create QR code for link, text & WiFi</p><span>USE FREE →</span></div>
-    <div class="tool" onclick="alert('Coming Soon - Love Calculator!')"><div>💍</div><h3>Love Calculator</h3><p>Check your love match % instantly</p><span>USE FREE →</span></div>
-    <div class="tool" onclick="alert('Coming Soon - BMI Calculator!')"><div>⚖️</div><h3>BMI Calculator</h3><p>Check if your weight is healthy</p><span>USE FREE →</span></div>
-    <div class="tool" onclick="alert('Coming Soon - Password Generator!')"><div>🔐</div><h3>Password Generator</h3><p>Strong & safe password in 1 click</p><span>USE FREE →</span></div>
-    <div class="tool" onclick="alert('Coming Soon - YouTube Thumbnail Downloader!')"><div>🎬</div><h3>Thumbnail Downloader</h3><p>Download any YouTube thumbnail in HD</p><span>USE FREE →</span></div>
-  </div>
-</div>
-
-<div class="section">
-  <h2>Why Tool Ply?</h2>
-  <p>The simplest tool site on the internet</p>
-  <div class="features">
-  <div class="feat"><div style="font-size:35px">🔒</div><h3>100% Safe</h3><p>Your files never leave your device. Private by design.</p></div>
-    <div class="feat"><div style="font-size:35px">💯</div><h3>100% Free</h3><p>All tools free forever. No premium, no hidden charges.</p></div>
-  </div>
-  <div style="text-align:center;margin-top:25px"><a href="https://www.instagram.com/toolply2026" style="display:inline-block;background:#D4AF37;color:#0A1128;padding:13px 30px;border-radius:30px;font-weight:900">Follow @toolply2026 →</a></div>
-</div>
-
-<footer>
-  © 2026 Tool Ply. All Rights Reserved.<br>
-  <a href="privacy.html">Privacy Policy</a> • <a href="https://www.instagram.com/toolply2026">Instagram</a> • <a href="https://www.facebook.com/share/1EMRAh13cR/">Facebook</a>
-  All Tools. One Place. 100% Free. 🧰
-</footer>
-
-<script>
-function filterTools(){
-  var q = document.getElementById('search').value.toLowerCase();
-  var tools = document.getElementById('toolGrid').children;
-  for(var i=0;i<tools.length;i++){
-    var txt = tools[i].innerText.toLowerCase();
-    tools[i].style.display = txt.includes(q) ? 'block' : 'none';
-  }
-}
+let fest='winter';
+if(m==12 && d>=20) fest='christmas';
+else if(m==1 && d<=5) fest='newyear';
+else if(m==2) fest='valentine';
+else if(m==3) fest='holi';
+else if(m==8 || m==9) fest='onam';
+else if(m==10) fest='halloween';
+else if(m==11) fest='diwali';
+let h=new Date().getHours();
+let time='night';
+if(h>=5 && h<11) time='morning';
+else if(h>=11 && h<16) time='afternoon';
+else if(h>=16 && h<19) time='evening';
+else time='night';
+const W={
+winter:{morning:'linear-gradient(180deg,#DCEAF5,#B8D0E8)',afternoon:'linear-gradient(180deg,#A8C8E8,#7AA8D8)',evening:'linear-gradient(180deg,#5A7AA8,#1A2A4A)',night:'linear-gradient(180deg,#0F1B33,#0A1128)'},
+christmas:{morning:'linear-gradient(180deg,#DFF0E0,#A8D8B0)',afternoon:'linear-gradient(180deg,#7AB87A,#2A7A3A)',evening:'linear-gradient(180deg,#8A2A2A,#1A0A0A)',night:'linear-gradient(180deg,#0A1A12,#123A22)'},
+holi:{morning:'linear-gradient(180deg,#FFF0E0,#FFD8A0)',afternoon:'linear-gradient(135deg,#FF6A00,#FF2E63,#7C3AED)',evening:'linear-gradient(135deg,#FF8A00,#2A0A4A)',night:'linear-gradient(135deg,#1A0A2E,#3A0A4A)'},
+onam:{morning:'linear-gradient(180deg,#FFF8E0,#FFE8A0)',afternoon:'linear-gradient(180deg,#FFD800,#FF8A00)',evening:'linear-gradient(180deg,#FF8A00,#1A1200)',night:'linear-gradient(180deg,#1A1200,#3A2A00)'},
+halloween:{morning:'linear-gradient(180deg,#E8E0D0,#C8B8A0)',afternoon:'linear-gradient(180deg,#8A5A2A,#4A2A0A)',evening:'linear-gradient(180deg,#FF6A00,#0A0A0A)',night:'linear-gradient(180deg,#0A0A0A,#1A0A1A)'},
+diwali:{morning:'linear-gradient(180deg,#FFF5E0,#FFE8A0)',afternoon:'linear-gradient(180deg,#FFD800,#FF8A00)',evening:'linear-gradient(180deg,#FF6A00,#1A0A00)',night:'linear-gradient(180deg,#1A0A00,#3A1A00)'},
+valentine:{morning:'linear-gradient(180deg,#FFE8EC,#FFC0C8)',afternoon:'linear-gradient(180deg,#FF8AA0,#FF2E63)',evening:'linear-gradient(180deg,#FF2E63,#200812)',night:'linear-gradient(180deg,#200812,#4A0A22)'},
+newyear:{morning:'linear-gradient(180deg,#E8E8F5,#B8B8D8)',afternoon:'linear-gradient(180deg,#8A8AB8,#3A3A6A)',evening:'linear-gradient(180deg,#FF8A00,#1A1A3A)',night:'linear-gradient(180deg,#070714,#1A1A3A)'}
+};
+document.getElementById('fest-bg').style.background=W[fest][time];
+if(time=='morning'||time=='afternoon'){document.body.style.color='#1A1A1A';} else {document.body.style.color='#fff';}
 </script>
-</body>
-</html>
+
+<div class="topbar">✨ 50+ Tools Added | 100% Free | No Sign Up Needed</div>
+
+<div class="hero">
+<h1>Tool Ply - <span>Tools That Feel Like Magic.</span></h1>
+<p>Free, fast & premium tools for everyone, everywhere. No signup, no ads, just magic.</p>
+<div class="search-box"><input type="text" id="search" placeholder="🔍 Search tools... Age, BMI, Soulmate..." onkeyup="filterTools()"></div>
+</div>
+
+<div class="tools" id="toolsGrid">
+<div class="card"><div style="font-size:42px;">🎂</div><h3>Age Calculator</h3><p>Find your exact age in years, months & days</p><a href="age.html">Calculate Age →</a></div>
+<div class="card"><div style="font-size:42px;">💪</div><h3>BMI Calculator</h3><p>Check if your weight is healthy or not</p><a href="#">Check BMI →</a></div>
+<div class="card"><div style="font-size:42px;">❤️</div><h3>Soulmate Initial</h3><p>Find your soulmate's first letter by birth month</p><a href="#">Find Soulmate →</a></div>
+<div class="card"><div style="font-size:42px;">📈</div><h3>SIP Calculator</h3><p>See how your monthly savings grow</p><a href="#">Calculate SIP →</a></div>
+<div class="card"><div style="font-size:42px;">🧾</div><h3>GST Calculator</h3><p>Add or remove GST from any price</p><a href="#">Calculate GST →</a></div>
+<div class="card"><div style="font-size:42px;">📄</div><h3>PDF to Word</h3><p>Convert PDF to editable Word in seconds</p><a href="#">Convert PDF →</a></div>
+<div class="card"><div style="font-size:42px;">🖼️</div><h3>Image Compressor</h3><p>Reduce image size without losing quality</p><a href="#">Compress Image →</a></div>
+<div class="card"><div style="font-size:42px;">✍️</div><h3>Word Counter</h3><p>Count words, characters & reading time</p><a href="#">Count Words →</a></div>
+<div class="card"><div style="font-size:42px;">💘</div><h3>Love Calculator</h3><p>Check love % between you & your crush</p><a href="#">Check Love →</a></div>
+<div class="card"><div style="font-size:42px;">🏦</div><h3>EMI Calculator</h3><p>Calculate your monthly loan EMI</p><a href="#">Calculate EMI →</a></div>
+<div class="card"><div style="font-size:42px;">🔳</div><h3
