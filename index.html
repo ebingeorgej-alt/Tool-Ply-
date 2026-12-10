@@ -7,70 +7,63 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6;min-height:100vh}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#fff;line-height:1.6;min-height:100vh;background:linear-gradient(180deg,#0F1B33,#1A2A4A,#0A1128)}
 a{text-decoration:none}
-.topbar{background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);padding:12px 20px;text-align:center;font-size:14px;font-weight:700;position:relative;z-index:5;color:#fff}
+.topbar{background:#0008;backdrop-filter:blur(10px);padding:12px 20px;text-align:center;font-size:14px;font-weight:700;position:relative;z-index:5}
 .hero{text-align:center;padding:45px 20px 20px;position:relative;z-index:5}
 .hero h1{font-size:52px;line-height:1.1;font-weight:800}
 .hero h1 span{color:#D4AF7A}
-.hero p{font-size:17px;margin-top:12px;max-width:600px;margin-left:auto;margin-right:auto}
+.hero p{color:#E8E8F0;font-size:17px;margin-top:12px;max-width:600px;margin-left:auto;margin-right:auto}
 .search-box{max-width:500px;margin:25px auto 0;position:relative;z-index:5}
 .search-box input{width:100%;padding:16px 20px;border-radius:100px;border:none;font-size:16px;outline:none;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
-.season-badge{display:inline-block;margin-top:16px;padding:8px 18px;border-radius:100px;background:rgba(0,0,0,0.55);color:#fff;font-weight:700;font-size:14px;position:relative;z-index:5}
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;padding:25px 20px;max-width:1100px;margin:0 auto;position:relative;z-index:5}
-.card{background:rgba(19,35,63,0.95);border:1px solid rgba(255,255,255,0.15);border-radius:22px;padding:28px;text-align:center}
+.card{background:rgba(19,35,63,0.92);border:1px solid rgba(255,255,255,0.12);border-radius:22px;padding:28px;text-align:center;backdrop-filter:blur(10px)}
 .card h3{font-size:22px;margin:12px 0 6px;color:#fff}
 .card p{color:#9AA8C7;font-size:15px;min-height:42px}
 .card a{display:inline-block;margin-top:16px;background:#D4AF7A;color:#1A1A1A;padding:12px 26px;border-radius:100px;font-weight:800;font-size:15px}
 .card a:hover{background:#fff}
-.footer{text-align:center;padding:30px 20px;font-size:14px;position:relative;z-index:5}
+.footer{text-align:center;padding:30px 20px;color:#C8C8D8;font-size:14px;position:relative;z-index:5}
 .footer a{color:#D4AF7A;margin:0 8px;font-weight:600}
 @media(max-width:600px){.hero h1{font-size:36px}}
 </style>
 </head>
 <body>
-<div id="fest-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;"></div>
+
+<div class="topbar">✨ 50+ Tools Added | 100% Free | No Sign Up Needed</div>
+
+<div class="hero">
+<h1>Tool Ply - <span>Tools That Feel Like Magic.</span></h1>
+<p>Free, fast & premium tools for everyone, everywhere. No signup, no ads, just magic.</p>
+<div class="search-box"><input type="text" id="search" placeholder="🔍 Search tools... Age, BMI, Soulmate..." onkeyup="filterTools()"></div>
+</div>
+
+<div class="tools" id="toolsGrid">
+<div class="card"><div style="font-size:42px;">🎂</div><h3>Age Calculator</h3><p>Find your exact age in years, months & days</p><a href="age.html">Calculate Age →</a></div>
+<div class="card"><div style="font-size:42px;">💪</div><h3>BMI Calculator</h3><p>Check if your weight is healthy or not</p><a href="#">Check BMI →</a></div>
+<div class="card"><div style="font-size:42px;">❤️</div><h3>Soulmate Initial</h3><p>Find your soulmate's first letter by birth month</p><a href="#">Find Soulmate →</a></div>
+<div class="card"><div style="font-size:42px;">📈</div><h3>SIP Calculator</h3><p>See how your monthly savings grow</p><a href="#">Calculate SIP →</a></div>
+<div class="card"><div style="font-size:42px;">🧾</div><h3>GST Calculator</h3><p>Add or remove GST from any price</p><a href="#">Calculate GST →</a></div>
+<div class="card"><div style="font-size:42px;">📄</div><h3>PDF to Word</h3><p>Convert PDF to editable Word in seconds</p><a href="#">Convert PDF →</a></div>
+<div class="card"><div style="font-size:42px;">🖼️</div><h3>Image Compressor</h3><p>Reduce image size without losing quality</p><a href="#">Compress Image →</a></div>
+<div class="card"><div style="font-size:42px;">✍️</div><h3>Word Counter</h3><p>Count words, characters & reading time</p><a href="#">Count Words →</a></div>
+<div class="card"><div style="font-size:42px;">💘</div><h3>Love Calculator</h3><p>Check love % between you & your crush</p><a href="#">Check Love →</a></div>
+<div class="card"><div style="font-size:42px;">🏦</div><h3>EMI Calculator</h3><p>Calculate your monthly loan EMI</p><a href="#">Calculate EMI →</a></div>
+<div class="card"><div style="font-size:42px;">🔳</div><h3>QR Generator</h3><p>Create QR code for any link or text</p><a href="#">Generate QR →</a></div>
+<div class="card"><div style="font-size:42px;">🔐</div><h3>Password Generator</h3><p>Create strong, safe passwords instantly</p><a href="#">Generate Password →</a></div>
+</div>
+
+<div class="footer">
+<a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a> | <a href="privacy.html">Privacy Policy</a> | <a href="blog.html">Blog</a>
+<br><br>© 2026 Tool Ply - Made with ❤️
+</div>
+
 <script>
-let m=new Date().getMonth()+1, d=new Date().getDate();
-let h=new Date().getHours();
-let time='night';
-if(h>=5 && h<11) time='morning';
-else if(h>=11 && h<16) time='afternoon';
-else if(h>=16 && h<19) time='evening';
-else time='night';
-// SEASON + FESTIVAL LOGIC
-let season='winter', seasonName='❄️ Winter Season';
-if(m>=3 && m<=5){season='spring'; seasonName='🌸 Spring Season';}
-else if(m>=6 && m<=7){season='monsoon'; seasonName='🌧️ Monsoon Season';}
-else if(m>=8 && m<=9){season='autumn'; seasonName='🍂 Autumn Season';}
-else if(m>=10 && m<=11){season='autumn'; seasonName='🍂 Autumn Season';}
-else {season='winter'; seasonName='❄️ Winter Season';}
-// FESTIVAL OVERRIDES SEASON
-let fest=season, festName=seasonName;
-if(m==12 && d>=20){fest='christmas'; festName='🎄 Christmas + ❄️ Winter';}
-else if(m==1 && d<=5){fest='newyear'; festName='🎆 New Year + ❄️ Winter';}
-else if(m==2){fest='valentine'; festName='💘 Valentine + 🌸 Spring';}
-else if(m==3){fest='holi'; festName='🎨 Holi + 🌸 Spring';}
-else if((m==8||m==9)){fest='onam'; festName='🌼 Onam + 🍂 Autumn';}
-else if(m==10){fest='halloween'; festName='🎃 Halloween + 🍂 Autumn';}
-else if(m==11){fest='diwali'; festName='🪔 Diwali + 🍂 Autumn';}
-const W={
-winter:{morning:'linear-gradient(180deg,#DCEAF5,#B8D0E8)',afternoon:'linear-gradient(180deg,#A8C8E8,#7AA8D8)',evening:'linear-gradient(180deg,#5A7AA8,#1A2A4A)',night:'linear-gradient(180deg,#0F1B33,#0A1128)'},
-spring:{morning:'linear-gradient(180deg,#FFE8F0,#FFD0E0)',afternoon:'linear-gradient(180deg,#FFB8D0,#FF8AB0)',evening:'linear-gradient(180deg,#FF8AA0,#4A1A3A)',night:'linear-gradient(180deg,#2A0A22,#1A0518)'},
-monsoon:{morning:'linear-gradient(180deg,#D0E0E8,#A8C0D0)',afternoon:'linear-gradient(180deg,#7A9AB0,#4A6A80)',evening:'linear-gradient(180deg,#3A5A70,#101820)',night:'linear-gradient(180deg,#0A141C,#050A10)'},
-autumn:{morning:'linear-gradient(180deg,#FFE8C8,#FFD0A0)',afternoon:'linear-gradient(180deg,#FFB85A,#FF8A00)',evening:'linear-gradient(180deg,#E86A00,#2A1000)',night:'linear-gradient(180deg,#1A0F00,#0A0500)'},
-christmas:{morning:'linear-gradient(180deg,#DFF0E0,#A8D8B0)',afternoon:'linear-gradient(180deg,#7AB87A,#2A7A3A)',evening:'linear-gradient(180deg,#8A2A2A,#1A0A0A)',night:'linear-gradient(180deg,#0A1A12,#123A22)'},
-holi:{morning:'linear-gradient(180deg,#FFF0E0,#FFD8A0)',afternoon:'linear-gradient(135deg,#FF6A00,#FF2E63,#7C3AED)',evening:'linear-gradient(135deg,#FF8A00,#2A0A4A)',night:'linear-gradient(135deg,#1A0A2E,#3A0A4A)'},
-onam:{morning:'linear-gradient(180deg,#FFF8E0,#FFE8A0)',afternoon:'linear-gradient(180deg,#FFD800,#FF8A00)',evening:'linear-gradient(180deg,#FF8A00,#1A1200)',night:'linear-gradient(180deg,#1A1200,#3A2A00)'},
-halloween:{morning:'linear-gradient(180deg,#E8E0D0,#C8B8A0)',afternoon:'linear-gradient(180deg,#8A5A2A,#4A2A0A)',evening:'linear-gradient(180deg,#FF6A00,#0A0A0A)',night:'linear-gradient(180deg,#0A0A0A,#1A0A1A)'},
-diwali:{morning:'linear-gradient(180deg,#FFF5E0,#FFE8A0)',afternoon:'linear-gradient(180deg,#FFD800,#FF8A00)',evening:'linear-gradient(180deg,#FF6A00,#1A0A00)',night:'linear-gradient(180deg,#1A0A00,#3A1A00)'},
-valentine:{morning:'linear-gradient(180deg,#FFE8EC,#FFC0C8)',afternoon:'linear-gradient(180deg,#FF8AA0,#FF2E63)',evening:'linear-gradient(180deg,#FF2E63,#200812)',night:'linear-gradient(180deg,#200812,#4A0A22)'},
-newyear:{morning:'linear-gradient(180deg,#E8E8F5,#B8B8D8)',afternoon:'linear-gradient(180deg,#8A8AB8,#3A3A6A)',evening:'linear-gradient(180deg,#FF8A00,#1A1A3A)',night:'linear-gradient(180deg,#070714,#1A1A3A)'}
-};
-document.getElementById('fest-bg').style.background=W[fest][time];
-let isLight=(time=='morning'||time=='afternoon');
-document.body.style.color=isLight?'#1A1A1A':'#fff';
-window.addEventListener('DOMContentLoaded',()=>{
-document.getElementById('heroTitle').style.color=isLight?'#1A1A1A':'#fff';
-document.getElementById('heroSub').style.color=isLight?'#333':'#E8E8F0';
-document.getElementById('seasonBadge').innerText=festName+' •
+function filterTools(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+                                                                            </html>
