@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Generator - Tool Ply</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#fff;min-height:100vh;background:linear-gradient(180deg,#0F1B33,#1A2A4A,#0A1128);text-align:center;padding:30px 20px}
+a{color:#D4AF7A;text-decoration:none;font-weight:700}
+h1{font-size:38px} h1 span{color:#D4AF7A}
+p{color:#C8C8D8;margin:10px 0 25px}
+.box{max-width:480px;margin:0 auto;background:rgba(19,35,63,0.95);border:1px solid rgba(255,255,255,0.15);border-radius:22px;padding:30px}
+input[type=text]{width:100%;padding:15px;border-radius:12px;border:none;font-size:16px;outline:none;margin-bottom:15px}
+label{font-size:14px;color:#C8C8D8;display:block;text-align:left;margin:8px 0 6px}
+select{width:100%;padding:12px;border-radius:12px;border:none;font-size:15px;margin-bottom:10px}
+.colors{display:flex;gap:10px;margin-bottom:15px}
+.colors button{flex:1;height:40px;border-radius:10px;border:3px solid transparent;cursor:pointer}
+.colors button.active{border-color:#D4AF7A}
+button.main{width:100%;padding:15px;border:none;border-radius:100px;background:#D4AF7A;font-weight:800;font-size:16px;cursor:pointer}
+button.main:hover{background:#fff}
+#qr{margin:20px auto;background:#fff;padding:15px;border-radius:14px;width:230px;display:none}
+#qr img{width:200px;height:200px}
+#dl{display:none;margin-top:12px;background:#fff;color:#1A1A1A;padding:12px 22px;border-radius:100px;font-weight:800}
+.footer{margin-top:30px;color:#9AA8C7;font-size:14px}
+</style>
+</head>
+<body>
+<a href="index.html">← Back to Home</a>
+<h1 style="margin-top:15px">🔳 QR <span>Generator</span></h1>
+<p>Create QR code for any link or text - Free & Instant</p>
+<div class="box">
+<input type="text" id="text" placeholder="Paste link or type text...">
+<label>QR Size</label>
+<select id="size"><option value="200x200">Medium - 200px (Best for WhatsApp)</option><option value="300x300">Large - 300px (Best for Print)</option><option value="150x150">Small - 150px (Best for Bio)</option></select>
+<label>QR Colour</label>
+<div class="colors">
+<button style="background:#000" class="active" onclick="setColor('000000',this)"></button>
+<button style="background:#1A2A4A" onclick="setColor('1A2A4A',this)"></button>
+<button style="background:#FF2E63" onclick="setColor('FF2E63',this)"></button>
+<button style="background:#2A7A3A" onclick="setColor('2A7A3A',this)"></button>
+</div>
+<button class="main" onclick="makeQR()">Generate QR Code →</button>
+<div id="qr"><img id="qrImg" src=""></div>
+<a id="dl" href="#" download="toolply-qr.png">⬇ Download QR</a>
+</div>
+<div class="footer">© 2026 Tool Ply - Made with ❤️</div>
+<script>
+let color='000000';
+function setColor(c,el){color=c;document.querySelectorAll('.colors button').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function makeQR(){
+let t=document.getElementById('text').value.trim();
+if(!t){alert('Please enter link or text!');return;}
+let s=document.getElementById('size').value;
+let url='https://api.qrserver.com/v1/create-qr-code/?size='+s+'&color='+color+'&data='+encodeURIComponent(t);
+document.getElementById('qrImg').src=url;
+document.getElementById('qr').style.display='block';
+let dl=document.getElementById('dl'); dl.href=url; dl.style.display='inline-block';
+}
+</script>
+</body>
+</html>
