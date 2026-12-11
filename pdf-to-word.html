@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to Word - Tool Ply</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+body{margin:0;font-family:Arial;background:#0f0f1a;color:white;text-align:center;padding:20px}
+a{color:#f59e0b;text-decoration:none}
+.card{background:#1e2a4a;border-radius:20px;padding:30px 20px;max-width:450px;margin:20px auto}
+h1{font-size:26px;margin:10px 0}
+p{color:#cbd5e1;font-size:15px;line-height:1.5}
+.btn{background:#f59e0b;color:black;border:none;padding:14px 25px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;width:100%;margin-top:15px}
+.btn2{background:white;color:#1e2a4a;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px}
+#status{margin-top:15px;font-size:14px;color:#fde68a}
+input{display:none}
+</style>
+</head>
+<body>
+
+<a href="index.html">← Back to Tool Ply</a>
+
+<div class="card">
+<h1>📄 PDF to Word</h1>
+<p>Convert your PDF to Word quickly, easily, and for free. No sign-up required.</p>
+
+<label for="pdfFile" class="btn" style="display:block">Choose PDF File</label>
+<input type="file" id="pdfFile" accept=".pdf">
+<p id="fileName" style="font-size:13px;margin-top:10px"></p>
+<p id="status"></p>
+<button class="btn2" onclick="convertPDF()" id="convertBtn" style="display:none">Convert to Word →</button>
+</div>
+
+<script>
+let pdfText = "";
+document.getElementById('pdfFile').addEventListener('change', async function(e){
+  let file = e.target.files[0];
+  if(!file) return;
+  document.getElementById('fileName').innerText = "Selected: " + file.name;
+  document.getElementById('status').innerText = "Reading PDF... Please wait...";
+  let reader = new FileReader();
+  reader.onload = async function(){
+    let typed = new Uint8Array(this.result);
+    let pdf = await pdfjsLib.getDocument(typed).promise;
+    pdfText = "";
+    for(let i=1;i<=pdf.numPages;i++){
+      let page = await pdf.getPage(i);
+      let content = await page.getTextContent();
+      let strings = content.items.map(item=>item.str);
+      pdfText += strings.join(" ") + "\n\n";
+    }
+    document.getElementById('status').innerText = "Ready! " + pdf.numPages + " pages found.";
+    document.getElementById('convertBtn').style.display='block';
+  };
+  reader.readAsArrayBuffer(file);
+});
+
+function convertPDF(){
+  if(!pdfText) return alert("Upload PDF first");
+  let blob = new Blob(['\ufeff', pdfText], {type:'application/msword'});
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'converted.doc';
+  a.click();
+  document.getElementById('status').innerText = "✅ Downloaded! Check your downloads.";
+}
+</script>
+</body>
+  </html>
