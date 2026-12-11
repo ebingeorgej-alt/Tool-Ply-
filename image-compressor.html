@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Compressor - Tool Ply</title>
+<style>
+body{margin:0;font-family:Arial;background:#0f0f1a;color:white;text-align:center;padding:20px}
+a{color:#f59e0b;text-decoration:none}
+.card{background:#1e2a4a;border-radius:20px;padding:30px 20px;max-width:450px;margin:20px auto}
+h1{font-size:26px;margin:10px 0}
+p{color:#cbd5e1;font-size:15px;line-height:1.5}
+.btn{background:#f59e0b;color:black;border:none;padding:14px 25px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;width:100%;margin-top:15px}
+.btn2{background:white;color:#1e2a4a;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px}
+#status{margin-top:15px;font-size:14px;color:#fde68a}
+#preview{max-width:100%;border-radius:15px;margin-top:15px;display:none}
+input{display:none}
+input[type=range]{display:block;width:100%;margin:15px 0}
+</style>
+</head>
+<body>
+
+<a href="index.html">← Back to Tool Ply</a>
+
+<div class="card">
+<h1>🗜️ Image Compressor</h1>
+<p>Reduce your image size instantly for free. Perfect for WhatsApp, forms, and uploads.</p>
+
+<label for="imgFile" class="btn" style="display:block">Choose Image</label>
+<input type="file" id="imgFile" accept="image/*">
+<p id="fileName" style="font-size:13px;margin-top:10px"></p>
+
+<div id="controls" style="display:none">
+<p>Quality: <b id="qVal">70%</b></p>
+<input type="range" id="quality" min="10" max="90" value="70" oninput="document.getElementById('qVal').innerText=this.value+'%'">
+</div>
+
+<img id="preview">
+<p id="status"></p>
+<button class="btn2" onclick="compress()" id="compressBtn" style="display:none">Compress & Download →</button>
+</div>
+
+<script>
+let imgObj = null;
+let origName = "image";
+document.getElementById('imgFile').addEventListener('change', function(e){
+  let file = e.target.files[0];
+  if(!file) return;
+  origName = file.name.split('.')[0];
+  document.getElementById('fileName').innerText = "Selected: " + file.name + " (" + (file.size/1024).toFixed(1) + " KB)";
+  let reader = new FileReader();
+  reader.onload = function(){
+    imgObj = new Image();
+    imgObj.onload = function(){
+      let p = document.getElementById('preview');
+      p.src = reader.result;
+      p.style.display='block';
+      document.getElementById('controls').style.display='block';
+      document.getElementById('compressBtn').style.display='block';
+      document.getElementById('status').innerText = "Ready! Choose quality and compress.";
+    };
+    imgObj.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+function compress(){
+  if(!imgObj) return;
+  let q = document.getElementById('quality').value / 100;
+  let canvas = document.createElement('canvas');
+  canvas.width = imgObj.width;
+  canvas.height = imgObj.height;
+  let ctx = canvas.getContext('2d');
+  ctx.drawImage(imgObj, 0, 0);
+  canvas.toBlob(function(blob){
+    let a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = origName + '-compressed.jpg';
+    a.click();
+    document.getElementById('status').innerText = "✅ Done! Original: " + (imgObj.src.length/1024).toFixed(1) + " KB → New: " + (blob.size/1024).toFixed(1) + " KB";
+  }, 'image/jpeg', q);
+}
+</script>
+</body>
+</html>
