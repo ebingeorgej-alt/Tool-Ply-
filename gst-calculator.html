@@ -1,41 +1,123 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>GST Calculator - ToolPly</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GST Calculator - Calculate GST Instantly | Tool Ply</title>
+<meta name="description" content="Free GST Calculator by Tool Ply. Calculate GST 5%, 12%, 18%, 28% instantly. Add GST or Remove GST.">
 <style>
-body{font-family:Arial;text-align:center;padding:20px;background:#f0f8ff}
-.box{background:white;max-width:420px;margin:auto;padding:20px;border-radius:15px;box-shadow:0 0 10px #ccc}
-input,select{width:90%;padding:10px;margin:8px;border-radius:8px;border:1px solid #ccc}
-button{padding:12px 25px;background:#007bff;color:white;border:none;border-radius:10px;font-size:16px}
-#result{margin-top:15px;font-size:18px;font-weight:bold;text-align:left}
-a{color:#007bff}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f2040;color:#fff;padding:15px}
+.container{max-width:700px;margin:0 auto}
+.logo{text-align:center;padding:20px;font-size:28px;font-weight:bold}
+.logo span{color:#e8c87a}
+.box{background:#fff;color:#222;padding:30px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+.box h1{text-align:center;color:#6a11cb;margin-bottom:5px}
+.box p{text-align:center;color:#777;margin-bottom:20px}
+label{font-weight:bold;display:block;margin-top:12px}
+input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;padding:15px;margin-top:20px;background:#6a11cb;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+#result{text-align:center;margin-top:20px;padding:20px;background:#f5f3ff;border-radius:12px;display:none}
+#result h2{font-size:28px;color:#6a11cb}
+#result p{font-size:16px;color:#222;margin-top:5px}
+.content{background:#fff;color:#222;padding:30px;border-radius:16px;margin-top:20px;line-height:1.7}
+.content h2{color:#6a11cb;margin-bottom:10px;margin-top:15px}
+.content h3{margin-top:15px}
+.footer{background:#0a1630;padding:25px;text-align:center;border-radius:12px;margin-top:20px}
+.footer a{color:#fff !important;text-decoration:none;margin:0 8px}
+.footer p{color:#fff;margin-top:12px}
+.back{text-align:center;margin-top:15px}
+.back a{color:#e8c87a;text-decoration:none}
 </style>
 </head>
 <body>
+<div class="container">
+<div class="logo">Tool<span> Ply</span></div>
+
 <div class="box">
-<h1>🧾 GST Calculator</h1>
-<input id="amt" type="number" placeholder="Enter Amount (₹)">
+<h1>GST Calculator</h1>
+<p>Calculate GST - Add or Remove GST Instantly</p>
+
+<label>Amount (₹)</label>
+<input id="amount" type="number" placeholder="Example: 1000">
+
+<label>GST Rate</label>
 <select id="rate">
-<option value="5">GST 5%</option>
-<option value="12">GST 12%</option>
-<option value="18" selected>GST 18%</option>
-<option value="28">GST 28%</option>
+<option value="5">5% GST</option>
+<option value="12">12% GST</option>
+<option value="18" selected>18% GST</option>
+<option value="28">28% GST</option>
 </select>
-<br>
-<button onclick="calc()">Calculate GST</button>
-<div id="result"></div>
-<p><a href="index.html">Back to Home</a></p>
+
+<label>Type</label>
+<select id="type">
+<option value="add">Add GST (Exclusive to Inclusive)</option>
+<option value="remove">Remove GST (Inclusive to Exclusive)</option>
+</select>
+
+<button onclick="calcGST()">Calculate GST</button>
+
+<div id="result">
+<h2 id="gstTotal"></h2>
+<p id="gstAmount"></p>
+<p id="gstBase"></p>
+<p id="gstSplit"></p>
 </div>
+</div>
+
+<div class="content">
+<h2>What is GST Calculator?</h2>
+<p>GST (Goods and Services Tax) is a tax added to most products and services in India. Our free GST Calculator by Tool Ply helps shop owners, business owners, students and everyone to calculate GST in seconds.</p>
+
+<h2>How To Use?</h2>
+<p>1. Enter Amount<br>2. Select GST Rate - 5%, 12%, 18% or 28%<br>3. Select Add GST or Remove GST<br>4. Click Calculate GST</p>
+
+<h2>GST Rates in India</h2>
+<p><b>5%:</b> Essential items, food<br><b>12%:</b> Processed food, computers<br><b>18%:</b> Most products & services<br><b>28%:</b> Luxury items, cars</p>
+
+<h2>FAQ</h2>
+<h3>Is this GST Calculator free?</h3>
+<p>Yes, 100% free. No sign-up needed.</p>
+<h3>What is CGST and SGST?</h3>
+<p>Total GST is divided equally. For 18% GST, CGST = 9% and SGST = 9%.</p>
+<h3>Can I use it for business?</h3>
+<p>Yes, it is perfect for shop owners, billing and daily calculations.</p>
+</div>
+
+<div class="back"><a href="index.html">← Back to All Tools</a></div>
+
+<div class="footer">
+<a href="about-us.html">About Us</a><span style="color:#fff;">|</span>
+<a href="contact-us.html">Contact Us</a><span style="color:#fff;">|</span>
+<a href="privacy-policy.html">Privacy Policy</a><span style="color:#fff;">|</span>
+<a href="terms.html">Terms</a>
+<p>© 2026 Tool Ply - Made with ❤️<br>Email: toolply1@gmail.com</p>
+</div>
+
+</div>
+
 <script>
-function calc(){
-let a=parseFloat(document.getElementById('amt').value);
-let r=parseFloat(document.getElementById('rate').value);
-if(!a){alert('Enter amount bro!');return;}
-let gst=a*r/100;
-let total=a+gst;
-document.getElementById('result').innerHTML='GST Amount: ₹'+gst.toFixed(2)+'<br>Total with GST: ₹'+total.toFixed(2)+'<br>Amount without GST: ₹'+a.toFixed(2);
+function calcGST(){
+let a = parseFloat(document.getElementById('amount').value);
+let r = parseFloat(document.getElementById('rate').value);
+let t = document.getElementById('type').value;
+if(!a){ alert('Please enter amount'); return; }
+let gst, base, total;
+if(t==='add'){
+gst = a*r/100;
+total = a+gst;
+base = a;
+} else {
+base = a/(1+r/100);
+gst = a-base;
+total = a;
+}
+document.getElementById('result').style.display='block';
+document.getElementById('gstTotal').innerText = 'Total: ₹' + total.toFixed(2);
+document.getElementById('gstAmount').innerText = 'GST Amount: ₹' + gst.toFixed(2);
+document.getElementById('gstBase').innerText = 'Base Amount: ₹' + base.toFixed(2);
+document.getElementById('gstSplit').innerText = 'CGST: ₹' + (gst/2).toFixed(2) + ' | SGST: ₹' + (gst/2).toFixed(2);
 }
 </script>
 </body>
-</html>
+  </html>
