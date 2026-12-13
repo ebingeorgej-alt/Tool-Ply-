@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Generator - Tool Ply</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f2040;color:#fff;padding:15px}
+.box{max-width:500px;margin:20px auto;background:#fff;color:#222;padding:25px;border-radius:16px;text-align:center}
+h1{font-size:24px} p{color:#777;font-size:14px;margin:5px 0 20px}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin-bottom:15px}
+button{width:100%;padding:14px;background:#6a11cb;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:bold}
+#qr{margin:20px auto;display:none}
+img{max-width:250px}
+.back{display:block;text-align:center;margin-top:20px;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🔲 QR Generator</h1>
+<p>Create QR for any link or text</p>
+<input type="text" id="text" placeholder="Paste link or text here...">
+<button onclick="gen()">Generate QR →</button>
+<div id="qr"><img id="qrimg"></div>
+</div>
+<a class="back" href="index.html">← Back to Home</a>
+<script>
+function gen(){
+let t=document.getElementById('text').value.trim();
+if(!t){alert('Please enter link or text');return;}
+document.getElementById('qr').style.display='block';
+document.getElementById('qrimg').src='https://api.qrserver.com/v1/create-qr-code/?size=250x250&data='+encodeURIComponent(t);
+}
+</script>
+</body>
+  </html>
