@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIP Calculator - Tool Ply</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f2040;color:#fff;padding:15px}
+.box{max-width:500px;margin:20px auto;background:#fff;color:#222;padding:25px;border-radius:16px}
+h1{text-align:center;font-size:24px;margin-bottom:5px}
+p.sub{text-align:center;color:#777;font-size:14px;margin-bottom:20px}
+label{font-weight:bold;font-size:14px}
+input{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;padding:14px;background:#6a11cb;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:bold}
+#result{margin-top:20px;background:#f0eaff;padding:15px;border-radius:12px;text-align:center;display:none}
+#result b{font-size:22px;color:#6a11cb}
+.back{display:block;text-align:center;margin-top:20px;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>📈 SIP Calculator</h1>
+<p class="sub">Calculate your SIP returns</p>
+<label>Monthly Investment (₹)</label>
+<input type="number" id="amt" placeholder="Ex: 5000" value="5000">
+<label>Expected Return (% per year)</label>
+<input type="number" id="rate" placeholder="Ex: 12" value="12">
+<label>Time Period (Years)</label>
+<input type="number" id="years" placeholder="Ex: 10" value="10">
+<button onclick="calc()">Calculate SIP →</button>
+<div id="result"></div>
+</div>
+<a class="back" href="index.html">← Back to Home</a>
+<script>
+function calc(){
+let P=+document.getElementById('amt').value;
+let r=+document.getElementById('rate').value/100/12;
+let n=+document.getElementById('years').value*12;
+let invested=P*n;
+let fv=P*((Math.pow(1+r,n)-1)/r)*(1+r);
+let gain=fv-invested;
+let d=document.getElementById('result');
+d.style.display='block';
+d.innerHTML=`Invested: ₹${invested.toLocaleString('en-IN')}<br>Returns: ₹${Math.round(gain).toLocaleString('en-IN')}<br><b>Total Value: ₹${Math.round(fv).toLocaleString('en-IN')}</b>`;
+}
+</script>
+</body>
+  </html>
